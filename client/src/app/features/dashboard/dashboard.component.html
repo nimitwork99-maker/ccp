@@ -1,0 +1,1758 @@
+<div class="h-screen w-full flex overflow-hidden">
+
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-[#0f131e]/80 backdrop-blur-lg flex flex-col h-full border-r border-[#444854]/15 shadow-[20px_0_60px_rgba(0,0,0,0.3)]">
+<div class="p-6 flex flex-col gap-8 h-full">
+  <!-- Constellation Technologies Original Branding -->
+  <div class="flex justify-center items-center w-full cursor-pointer mt-2">
+     <img src="assets/logo-full.webp" alt="Constellation Technologies" class="w-[90%] h-auto object-contain rounded drop-shadow-xl" />
+  </div>
+<nav class="flex flex-col gap-2 flex-grow">
+<a (click)="setActiveTab('mission-control', $event)" [ngClass]="activeTab === 'mission-control' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-400' : 'text-[#e5e7f6]/50 hover:text-emerald-300 hover:bg-[#1a1f2d] border-transparent'" class="rounded-lg border-l-4 px-4 py-3 flex items-center gap-3 font-label uppercase tracking-widest text-xs transition-all duration-300 hover:translate-x-1 cursor-pointer" href="#">
+<span class="material-symbols-outlined text-xl" [style.font-variation-settings]="activeTab === 'mission-control' ? '\'FILL\' 1' : '\'FILL\' 0'">dashboard</span>
+<span>Mission Control</span>
+</a>
+<a (click)="setActiveTab('field-map', $event)" [ngClass]="activeTab === 'field-map' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-400' : 'text-[#e5e7f6]/50 hover:text-emerald-300 hover:bg-[#1a1f2d] border-transparent'" class="rounded-lg border-l-4 px-4 py-3 flex items-center gap-3 font-label uppercase tracking-widest text-xs transition-all duration-300 hover:translate-x-1 cursor-pointer" href="#">
+<span class="material-symbols-outlined text-xl" [style.font-variation-settings]="activeTab === 'field-map' ? '\'FILL\' 1' : '\'FILL\' 0'">location_on</span>
+<span>Field Map</span>
+</a>
+<a (click)="setActiveTab('season-planning', $event)" [ngClass]="activeTab === 'season-planning' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-400' : 'text-[#e5e7f6]/50 hover:text-emerald-300 hover:bg-[#1a1f2d] border-transparent'" class="rounded-lg border-l-4 px-4 py-3 flex items-center gap-3 font-label uppercase tracking-widest text-xs transition-all duration-300 hover:translate-x-1 cursor-pointer" href="#">
+<span class="material-symbols-outlined text-xl" [style.font-variation-settings]="activeTab === 'season-planning' ? '\'FILL\' 1' : '\'FILL\' 0'">calendar_month</span>
+<span>Season Planning</span>
+</a>
+<a (click)="setActiveTab('scheduling-hub', $event)" [ngClass]="activeTab === 'scheduling-hub' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-400' : 'text-[#e5e7f6]/50 hover:text-emerald-300 hover:bg-[#1a1f2d] border-transparent'" class="rounded-lg border-l-4 px-4 py-3 flex items-center gap-3 font-label uppercase tracking-widest text-xs transition-all duration-300 hover:translate-x-1 cursor-pointer" href="#">
+<span class="material-symbols-outlined text-xl" [style.font-variation-settings]="activeTab === 'scheduling-hub' ? '\'FILL\' 1' : '\'FILL\' 0'">schedule</span>
+<span>Scheduling Hub</span>
+</a>
+
+<!-- Monitoring Section with Expandable Sub-items -->
+<div class="flex flex-col gap-1">
+  <a (click)="isMonitoringExpanded = !isMonitoringExpanded; setActiveTab('monitoring', $event)" 
+     [ngClass]="activeTab === 'monitoring' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-400' : 'text-[#e5e7f6]/50 hover:text-emerald-300 hover:bg-[#1a1f2d] border-transparent'" 
+     class="rounded-lg border-l-4 px-4 py-3 flex items-center justify-between font-label uppercase tracking-widest text-xs transition-all duration-300 hover:translate-x-1 cursor-pointer" 
+     href="#">
+    <div class="flex items-center gap-3">
+      <span class="material-symbols-outlined text-xl" [style.font-variation-settings]="activeTab === 'monitoring' ? '\'FILL\' 1' : '\'FILL\' 0'">monitoring</span>
+      <span>Monitoring</span>
+    </div>
+    <span class="material-symbols-outlined text-sm transition-transform" [class.rotate-180]="isMonitoringExpanded">expand_more</span>
+  </a>
+  <div *ngIf="isMonitoringExpanded" class="flex flex-col gap-1 pr-2 animate-[fadeIn_0.3s_ease-out]">
+    <a (click)="openGrowthModal(); $event.stopPropagation()" class="ml-10 py-2 text-[10px] text-on-surface-variant/70 hover:text-primary uppercase font-bold tracking-widest transition-all cursor-pointer">Growth Audit</a>
+    <a (click)="openPestModal(); $event.stopPropagation()" class="ml-10 py-2 text-[10px] text-on-surface-variant/70 hover:text-primary uppercase font-bold tracking-widest transition-all cursor-pointer">Pest Control</a>
+    <a (click)="openSoilModal(); $event.stopPropagation()" class="ml-10 py-2 text-[10px] text-on-surface-variant/70 hover:text-primary uppercase font-bold tracking-widest transition-all cursor-pointer">Soil Scan</a>
+  </div>
+</div>
+<a (click)="setActiveTab('actions', $event)" [ngClass]="activeTab === 'actions' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-400' : 'text-[#e5e7f6]/50 hover:text-emerald-300 hover:bg-[#1a1f2d] border-transparent'" class="rounded-lg border-l-4 px-4 py-3 flex items-center gap-3 font-label uppercase tracking-widest text-xs transition-all duration-300 hover:translate-x-1 cursor-pointer" href="#">
+<span class="material-symbols-outlined text-xl" [style.font-variation-settings]="activeTab === 'actions' ? '\'FILL\' 1' : '\'FILL\' 0'">play_arrow</span>
+<span>Actions</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-4">
+<div class="p-4 bg-surface-container-high rounded-xl border border-outline-variant/20">
+<p class="font-label text-[10px] text-on-surface-variant mb-2">SUBSCRIPTION</p>
+<button class="w-full py-2 bg-primary text-on-primary rounded-full text-xs font-bold font-headline transition-all hover:scale-105">Upgrade to Gen3</button>
+</div>
+<div class="flex items-center gap-3 px-2">
+<img class="w-8 h-8 rounded-full border border-primary/40" data-alt="User avatar with futuristic headset" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDv7EhcyWWkAjEV_OsDYCJGlxf9CIxaBYqxzkA7L7ueEkkInZkJQt8Wh3tf1zdk6i2iY5W4F8KNieF-fcITMKuilO5O5Wfb7MfvSnixZwyiaczh6ndKlHwjSN0mkOhwEXkkcXjze-JOEovM4bqx-ubR62OK_QADnkgTUB4WPWyGvRZBOrk2-1AELvIqljRPeHR5s_fZc75a802lyp2WwuMyZRfCKClW6bRFnyDAiaVR6RZc2WKUr5wAfNbg9_MSVf-kWh7Pc3ZS0zIp"/>
+<div class="overflow-hidden">
+<p class="text-xs font-bold text-on-surface truncate">User Station Alpha</p>
+<p class="font-label text-[9px] text-primary">Sector 7G - Active</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-grow relative h-screen bg-surface">
+<!-- TopAppBar (Shared Component) -->
+<header class="absolute top-0 left-0 w-full z-30 bg-[#0B0F19]/60 backdrop-blur-xl flex justify-between items-center px-8 py-4 shadow-[0_12px_40px_rgba(16,185,129,0.08)] border-b border-white/5">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-black tracking-tighter text-white drop-shadow-md whitespace-nowrap">{{ getPageTitle() }}</h1>
+</div>
+<div class="flex items-center gap-2">
+  <ng-container *ngIf="activeTab === 'mission-control' || activeTab === 'field-map'">
+    <button class="px-4 py-1.5 border border-primary/30 text-primary font-headline font-semibold text-xs rounded-full hover:bg-primary/10 transition-all mr-1">Live Feed Status</button>
+    <button class="px-4 py-1.5 bg-primary text-on-primary font-headline font-semibold text-xs rounded-full hover:shadow-[0_0_15px_rgba(105,246,184,0.4)] transition-all mr-1">Deploy Gen3</button>
+    <span class="material-symbols-outlined p-2 hover:bg-emerald-500/10 rounded-full transition-all cursor-pointer text-on-surface-variant" title="IoT Network Status">rss_feed</span>
+  </ng-container>
+  
+  <div class="h-6 w-px bg-outline-variant/30 hidden md:block mx-1"></div>
+  <span class="material-symbols-outlined p-2 hover:bg-emerald-500/10 rounded-full transition-all cursor-pointer text-on-surface-variant" title="User Profile">account_circle</span>
+</div>
+</header>
+<ng-container *ngIf="activeTab === 'mission-control' || activeTab === 'field-map'">
+
+<!-- Dynamic Map Background -->
+<div class="absolute inset-0 z-0">
+  <div class="absolute inset-0 bg-surface">
+    <img class="w-full h-full object-cover opacity-40 mix-blend-luminosity" data-alt="Satellite thermal map of farmland at night" data-location="Iowa River Valley" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJmAKRRDmyKyr4rWoKsjsJ1iKc8eOIiamJVw7h617y7jqi8pNRrcOejtpZsZeOcBZhSfc6Le0fFbu0Y067L-QefnKsVwW1aKG4ugCK5HhcOSfVaaF_r-Wn7vzKICymPZaMaClvZ1kpFf-2lhNaCgDrInru__jsY7UoCuB57ByOzrT6v2Iz2JPgSnMokdbAHwvySH4PBaRxaz0H7drGsLU2ow4RG8yIeGUcViEZ-NznZzFAfFbwhENDkOHUobomSi_ClUEDWLma-xP_"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-surface/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-surface via-transparent to-surface-container-low"></div>
+  </div>
+</div>
+
+<!-- Sensor Hotspots Overlay (Mission Control Only) -->
+<div *ngIf="activeTab === 'mission-control'" 
+     class="absolute inset-0 pointer-events-none z-10 transition-all duration-700 animate-[fadeIn_0.5s_ease-out]">
+  
+  <!-- Intelligent Map Blur for Mission Control -->
+  <div class="absolute inset-0 backdrop-blur-[2px] bg-[#0a0e18]/20 pointer-events-none"></div>
+
+  <div *ngFor="let device of iotDevices" 
+       class="absolute group cursor-pointer pointer-events-auto" 
+       [style.top.%]="device.y" 
+       [style.left.%]="device.x">
+    
+    <!-- Pulse Effect -->
+    <div class="w-5 h-5 rounded-full animate-ping absolute opacity-75"
+         [ngClass]="device.color === 'primary' ? 'bg-primary' : 'bg-tertiary-container'"></div>
+    
+    <!-- Main Dot -->
+    <div class="w-5 h-5 rounded-full relative cyber-glow border-2 border-on-surface transition-transform group-hover:scale-125 shadow-[0_0_15px_rgba(105,246,184,0.4)]"
+         [ngClass]="device.color === 'primary' ? 'bg-primary' : 'bg-tertiary-container'"></div>
+    
+    <!-- Compact Data Pill -->
+    <div class="absolute left-8 top-1/2 -translate-y-1/2 bg-[#0f131e]/90 backdrop-blur-xl px-4 py-2 rounded-full border border-primary/30 opacity-0 group-hover:opacity-100 transition-all duration-300 whitespace-nowrap shadow-[0_4px_20px_rgba(0,0,0,0.4)] translate-x-2 group-hover:translate-x-0 flex items-center gap-3 z-50">
+      <div class="flex items-center gap-2 pr-3 border-r border-white/10">
+        <span class="material-symbols-outlined text-primary text-xs">{{ device.icon }}</span>
+        <span class="text-[10px] font-black text-on-surface tracking-tighter">{{ device.id }}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-headline font-black text-primary">{{ device.value }}</span>
+        <span class="text-[8px] font-label text-on-surface-variant uppercase tracking-tighter">{{ device.unit }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tactical SVG Overlay (FIELD MAP ONLY) -->
+<div *ngIf="activeTab === 'field-map'"
+     class="absolute inset-0 z-5 pointer-events-none transition-all duration-1000 ease-[cubic-bezier(0.23,1,0.32,1)]"
+     [style.transform]="getActiveFieldMapPosition()">
+  
+  <svg class="w-full h-full opacity-80" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
+
+    <!-- Coordinate Grid -->
+    <defs>
+      <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+        <path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(105, 246, 184, 0.05)" stroke-width="0.5"/>
+      </pattern>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+        <feMerge>
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+    <rect width="1000" height="1000" fill="url(#grid)" />
+
+    <!-- Polygonal Sectors -->
+    <g *ngFor="let field of myFields">
+      <polygon [attr.points]="field.svgPolygon"
+               class="transition-all duration-500 cursor-pointer pointer-events-auto"
+               [attr.fill]="field.ndviColor + '22'"
+               [attr.stroke]="field.ndviColor"
+               [attr.stroke-width]="activeFieldId === field.id ? 2 : 1"
+               [attr.stroke-dasharray]="activeFieldId === field.id ? 'none' : '4 2'"
+               [style.filter]="activeFieldId === field.id ? 'url(#glow)' : 'none'"
+               (click)="selectField(field.id); $event.stopPropagation()">
+      </polygon>
+
+      <!-- Center Labels & Tactical HUD -->
+      <g *ngIf="activeFieldId === field.id" class="animate-[fadeIn_0.5s_ease-out]">
+        <!-- Tactical Corner Brackets -->
+        <path [attr.d]="'M ' + (field.svgX - 40) + ' ' + (field.svgY - 40) + ' L ' + (field.svgX - 40) + ' ' + (field.svgY - 60) + ' M ' + (field.svgX - 40) + ' ' + (field.svgY - 40) + ' L ' + (field.svgX - 60) + ' ' + (field.svgY - 40)" stroke="white" stroke-width="1.5" opacity="0.6" />
+        <path [attr.d]="'M ' + (field.svgX + 40) + ' ' + (field.svgY - 40) + ' L ' + (field.svgX + 40) + ' ' + (field.svgY - 60) + ' M ' + (field.svgX + 40) + ' ' + (field.svgY - 40) + ' L ' + (field.svgX + 60) + ' ' + (field.svgY - 40)" stroke="white" stroke-width="1.5" opacity="0.6" />
+        <path [attr.d]="'M ' + (field.svgX - 40) + ' ' + (field.svgY + 40) + ' L ' + (field.svgX - 40) + ' ' + (field.svgY + 60) + ' M ' + (field.svgX - 40) + ' ' + (field.svgY + 40) + ' L ' + (field.svgX - 60) + ' ' + (field.svgY + 40)" stroke="white" stroke-width="1.5" opacity="0.6" />
+        <path [attr.d]="'M ' + (field.svgX + 40) + ' ' + (field.svgY + 40) + ' L ' + (field.svgX + 40) + ' ' + (field.svgY + 60) + ' M ' + (field.svgX + 40) + ' ' + (field.svgY + 40) + ' L ' + (field.svgX + 60) + ' ' + (field.svgY + 40)" stroke="white" stroke-width="1.5" opacity="0.6" />
+
+        <circle [attr.cx]="field.svgX" [attr.cy]="field.svgY" r="4" fill="white" class="animate-pulse shadow-lg" />
+        <text [attr.x]="field.svgX + 15" [attr.y]="field.svgY - 15" [attr.fill]="field.ndviColor" font-size="14" font-family="monospace" class="font-black drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+          {{ field.name }}
+        </text>
+        <text [attr.x]="field.svgX + 15" [attr.y]="field.svgY + 5" fill="white" font-size="10" font-family="monospace" class="font-bold opacity-70">
+          STATUS: {{ field.status }}
+        </text>
+      </g>
+
+    </g>
+
+    <!-- Harvester Alpha Simulation -->
+    <g class="animate-[marquee_20s_linear_infinite]" style="transform-box: fill-box; transform-origin: center;">
+      <circle cx="550" cy="450" r="15" fill="rgba(105, 246, 184, 0.1)" stroke="rgba(105, 246, 184, 0.4)" stroke-dasharray="2 2" />
+      <path d="M 550 435 L 560 460 L 540 460 Z" fill="#69f6b8" class="shadow-lg" filter="url(#glow)" />
+    </g>
+  </svg>
+</div>
+
+<!-- Dashboard Overlay UI (Mission Control) -->
+<div *ngIf="activeTab === 'mission-control'" class="absolute inset-0 pointer-events-none z-20 transition-all duration-500">
+  
+  <!-- Left Side Condition Matrix -->
+  <div class="absolute bottom-8 left-8 flex flex-col gap-4 max-w-sm pointer-events-auto animate-[slideIn_0.5s_ease-out]">
+    <div class="p-6 bg-[#0f131e]/80 backdrop-blur-xl rounded-[2rem] border border-white/5 shadow-2xl overflow-hidden relative group">
+      <div class="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-transparent opacity-50"></div>
+      
+      <div class="flex justify-between items-center mb-6 relative z-10">
+        <div class="flex items-center gap-2">
+          <span class="w-1 h-3 bg-primary rounded-full"></span>
+          <p class="font-label text-[10px] tracking-[0.2em] text-on-surface-variant uppercase font-bold">Field Conditions</p>
+        </div>
+        <div class="flex gap-2">
+          <button (click)="prevMetricPage()" class="w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-primary/20 rounded-full transition-all text-on-surface-variant hover:text-primary disabled:opacity-20" [disabled]="currentMetricPage === 0">
+            <span class="material-symbols-outlined text-sm">chevron_left</span>
+          </button>
+          <button (click)="nextMetricPage()" class="w-8 h-8 flex items-center justify-center bg-white/5 hover:bg-primary/20 rounded-full transition-all text-on-surface-variant hover:text-primary disabled:opacity-20" [disabled]="currentMetricPage === 3">
+            <span class="material-symbols-outlined text-sm">chevron_right</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 relative z-10">
+        <div *ngFor="let metric of getVisibleMetrics()" class="flex flex-col gap-1">
+          <span class="text-[9px] font-black text-primary/60 uppercase tracking-widest">{{ metric.label }}</span>
+          <div class="flex items-baseline gap-1">
+            <h3 class="text-3xl font-headline font-black text-on-surface tracking-tighter">{{ metric.value }}</h3>
+            <span class="text-[10px] text-on-surface-variant font-bold">{{ metric.unit }}</span>
+          </div>
+          <div class="w-full h-1 bg-white/5 rounded-full mt-2 overflow-hidden">
+            <div class="h-full bg-primary" [style.width.%]="(metric.baseValue / 2000) * 100"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="mt-8 pt-6 border-t border-white/5 relative z-10">
+        <div class="flex justify-between items-center text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">
+          <span>Fleet Sync Nominal</span>
+          <span class="text-primary font-black">98.2%</span>
+        </div>
+        <div class="w-full bg-white/5 h-1.5 rounded-full mt-3 overflow-hidden">
+          <div class="bg-primary h-full w-[98%] shadow-[0_0_10px_rgba(105,246,184,0.5)]"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Sidebar: Alerts & Analytics (MISSION CONTROL RESTORED) -->
+  <div class="absolute top-24 right-8 bottom-8 w-80 pointer-events-auto animate-[fadeIn_0.5s_ease-out]">
+    <div class="h-full flex flex-col gap-4">
+      
+      <!-- Strategic Health Matrix Card -->
+      <div class="p-8 bg-[#0f131e]/90 backdrop-blur-2xl rounded-[3rem] border border-white/5 shadow-[0_40px_100px_rgba(0,0,0,0.8)] flex flex-col flex-1 overflow-hidden relative group">
+        <div class="absolute -top-20 -right-20 w-60 h-60 bg-primary/10 rounded-full blur-[80px] group-hover:bg-primary/20 transition-all duration-1000"></div>
+        
+        <div class="flex justify-between items-center mb-8 relative z-10">
+          <h3 class="text-xs font-headline font-black text-on-surface uppercase tracking-[0.3em]">Strategic Matrix</h3>
+          <div class="flex gap-1">
+             <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+             <span class="w-1.5 h-1.5 rounded-full bg-primary/30"></span>
+          </div>
+        </div>
+
+        <!-- Professional Chart Simulation -->
+        <div class="flex flex-col gap-8 flex-1 overflow-y-auto custom-scrollbar pr-2 relative z-10">
+          <div *ngFor="let field of myFields.slice(0,3)" class="flex flex-col gap-4">
+            <div class="flex justify-between items-end">
+              <div>
+                <p class="text-[10px] font-black text-primary uppercase tracking-widest">{{ field.name }}</p>
+                <p class="text-[9px] text-on-surface-variant font-bold mt-0.5">{{ field.crop }} • Yield Opt.</p>
+              </div>
+              <span class="text-xs font-mono font-black text-on-surface">{{ field.ndvi }}</span>
+            </div>
+            <div class="flex gap-1.5 h-16 items-end group/bar">
+              <div *ngFor="let h of [35, 55, 42, 75, 64, 88, 72]" 
+                   class="flex-1 bg-white/5 rounded-t-lg transition-all duration-500 hover:bg-primary hover:shadow-[0_0_20px_rgba(105,246,184,0.4)] cursor-help"
+                   [style.height.%]="h"></div>
+            </div>
+          </div>
+
+          <!-- Fleet Dynamics -->
+          <div class="mt-4 p-5 rounded-[2rem] bg-gradient-to-br from-white/5 to-transparent border border-white/5">
+            <p class="text-[9px] font-black text-on-surface-variant uppercase tracking-widest mb-4">Fleet Network Payload</p>
+            <div class="flex items-center gap-5">
+              <div class="relative w-16 h-16">
+                <svg class="w-full h-full -rotate-90">
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="6" />
+                  <circle cx="32" cy="32" r="28" fill="none" stroke="url(#emeraldGradient)" stroke-width="6" stroke-dasharray="176" stroke-dashoffset="40" stroke-linecap="round" />
+                  <defs>
+                    <linearGradient id="emeraldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#10b981" />
+                      <stop offset="100%" stop-color="#69f6b8" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="absolute inset-0 flex items-center justify-center text-xs font-black text-primary">82%</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <p class="text-[11px] font-bold text-on-surface">Uplink: NOMINAL</p>
+                <p class="text-[9px] text-on-surface-variant leading-relaxed">Multi-point mesh verified. Latency < 12ms.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Critical Alerts Panel -->
+      <div class="p-6 bg-[#0f131e]/80 backdrop-blur-xl rounded-[2.5rem] border border-white/5 shadow-2xl">
+        <h3 class="text-[9px] font-black text-on-surface-variant uppercase tracking-[0.3em] mb-4">Tactical Alerts (3)</h3>
+        <div class="flex flex-col gap-3">
+          <div class="flex items-start gap-4 p-3 bg-red-500/10 border border-red-500/20 rounded-xl">
+            <span class="material-symbols-outlined text-red-400 text-sm mt-0.5">warning</span>
+            <div>
+              <p class="text-[10px] font-black text-red-400 leading-none">Sector 3 Erosion Risk</p>
+              <p class="text-[9px] text-red-400/60 mt-1">NDVI anomaly detected NW.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 p-3 bg-primary/10 border border-primary/20 rounded-xl">
+            <span class="material-symbols-outlined text-primary text-sm mt-0.5">water_drop</span>
+            <div>
+              <p class="text-[10px] font-black text-primary leading-none">Irrigation Scheduled</p>
+              <p class="text-[9px] text-primary/60 mt-1">Sector 1 at 04:00 AM.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FIELD MAP SPECIFIC UI ═══════════════ -->
+<div *ngIf="activeTab === 'field-map'" class="absolute top-24 left-8 z-20 flex gap-4 pointer-events-none transition-all duration-700">
+
+
+     <!-- ── My Fields Panel ── -->
+     <div class="w-72 pointer-events-auto animate-[fadeIn_0.3s_ease-out]">
+        <!-- Header -->
+        <div class="bg-[#0a0e18]/90 backdrop-blur-md border border-primary/20 rounded-2xl rounded-b-none p-4 border-b-0 flex items-center justify-between">
+           <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary text-lg">satellite_alt</span>
+              <h3 class="text-on-surface font-headline font-black text-sm tracking-tight">Tactical Sectors</h3>
+           </div>
+           <span class="text-[9px] font-black text-primary/60 uppercase tracking-widest border border-primary/20 px-2 py-0.5 rounded-full">{{ myFields.length }} ZONES</span>
+        </div>
+        <!-- Field Cards -->
+        <div class="bg-[#0a0e18]/90 backdrop-blur-md border border-primary/20 rounded-2xl rounded-t-none p-3 flex flex-col gap-2 max-h-[420px] overflow-y-auto custom-scrollbar">
+           <button *ngFor="let field of myFields"
+                   (click)="selectField(field.id)"
+                   class="w-full text-left p-3 rounded-xl border transition-all group"
+                   [ngClass]="activeFieldId === field.id
+                     ? 'bg-primary/10 border-primary/40 shadow-[0_0_15px_rgba(105,246,184,0.1)]'
+                     : 'border-outline-variant/10 hover:bg-surface-container-highest/30 hover:border-outline-variant/30'">
+              <div class="flex items-start justify-between gap-2">
+                 <div class="flex-grow min-w-0">
+                    <p class="text-xs font-black truncate"
+                       [ngClass]="activeFieldId === field.id ? 'text-primary' : 'text-on-surface'">
+                       {{ field.name }}
+                    </p>
+                    <p class="text-[9px] font-mono text-on-surface-variant/50 mt-0.5">{{ field.gps }}</p>
+                 </div>
+                 <!-- Status pill -->
+                 <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded border flex-shrink-0 mt-0.5"
+                       [ngClass]="field.statusColor === 'emerald' ? 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10'
+                                : field.statusColor === 'amber'   ? 'text-amber-400 border-amber-500/30 bg-amber-500/10'
+                                                                   : 'text-red-400 border-red-500/30 bg-red-500/10'">
+                    {{ field.status }}
+                 </span>
+              </div>
+              <!-- NDVI bar -->
+              <div class="flex items-center gap-2 mt-2">
+                 <span class="text-[9px] font-black text-on-surface-variant/40 uppercase w-8">NDVI</span>
+                 <div class="flex-grow h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+                    <div class="h-full rounded-full transition-all duration-700"
+                         [style.width]="field.ndvi * 100 + '%'"
+                         [style.background-color]="field.ndviColor"></div>
+                 </div>
+                 <span class="text-[9px] font-mono font-black" [style.color]="field.ndviColor">{{ field.ndvi }}</span>
+              </div>
+              <!-- Area + crop row -->
+              <div class="flex items-center gap-3 mt-1.5">
+                 <span class="text-[9px] text-on-surface-variant/50">📐 {{ field.area }}</span>
+                 <span class="text-[9px] text-on-surface-variant/50">🌾 {{ field.crop }}</span>
+              </div>
+           </button>
+
+           <!-- Add new zone -->
+           <button (click)="addNewField()"
+                   class="w-full p-3 border-2 border-dashed border-primary/20 text-primary/60 hover:text-primary hover:border-primary/50 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2 group">
+              <span class="material-symbols-outlined text-sm group-hover:scale-125 transition-transform">add</span> Add Zone
+           </button>
+        </div>
+     </div>
+
+     <!-- ── Map Layers Widget ── -->
+     <div class="w-56 flex flex-col gap-3 pointer-events-auto animate-[fadeIn_0.4s_ease-out]">
+        <!-- GIS Layers -->
+        <div class="bg-[#0a0e18]/90 backdrop-blur-md border border-primary/15 rounded-2xl p-4 shadow-xl">
+           <p class="text-[10px] uppercase tracking-widest text-primary/50 mb-3 font-black">GIS Layers</p>
+           <div class="flex flex-col gap-1">
+              <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-highest/30 cursor-pointer">
+                 <span class="text-xs font-medium text-emerald-400 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span> NDVI Health
+                 </span>
+                 <input type="radio" name="layer" checked class="accent-emerald-500">
+              </label>
+              <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-highest/30 cursor-pointer">
+                 <span class="text-xs font-medium text-blue-400 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-blue-400"></span> Moisture
+                 </span>
+                 <input type="radio" name="layer" class="accent-blue-500">
+              </label>
+              <label class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-highest/30 cursor-pointer">
+                 <span class="text-xs font-medium text-red-400 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-red-400"></span> Thermal
+                 </span>
+                 <input type="radio" name="layer" class="accent-red-500">
+              </label>
+           </div>
+        </div>
+        <!-- Live Overlays -->
+        <div class="bg-[#0a0e18]/90 backdrop-blur-md border border-primary/15 rounded-2xl p-4 shadow-xl">
+           <p class="text-[10px] uppercase tracking-widest text-primary/50 mb-3 font-black">Live Overlays</p>
+           <label class="flex items-center justify-between cursor-pointer group">
+              <span class="text-xs text-on-surface group-hover:text-primary transition-colors flex items-center gap-2">
+                 <span class="material-symbols-outlined text-sm">agriculture</span> Harvester Alpha
+              </span>
+              <div class="relative inline-flex items-center cursor-pointer">
+                 <input type="checkbox" value="" class="sr-only peer" checked>
+                 <div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-outline-variant peer-checked:after:bg-primary after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary/20 peer-checked:border-primary border border-outline-variant/50"></div>
+              </div>
+           </label>
+           <label class="flex items-center justify-between cursor-pointer group mt-3">
+              <span class="text-xs text-on-surface group-hover:text-primary transition-colors flex items-center gap-2">
+                 <span class="material-symbols-outlined text-sm">thunderstorm</span> Doppler Radar
+              </span>
+              <div class="relative inline-flex items-center cursor-pointer">
+                 <input type="checkbox" value="" class="sr-only peer">
+                 <div class="w-9 h-5 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-outline-variant peer-checked:after:bg-primary after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-primary/20 peer-checked:border-primary border border-outline-variant/50"></div>
+              </div>
+           </label>
+        </div>
+     </div>
+  </div>
+
+</ng-container>
+
+
+<!-- Right Sidebar: Alerts & Analytics -->
+
+<!-- SEASON PLANNING PORTAL -->
+<div *ngIf="activeTab === 'season-planning'" class="pt-32 px-8 pb-8 h-full overflow-y-auto w-full animate-[fadeIn_0.5s_ease-out]">
+   <div class="max-w-7xl mx-auto">
+      <div class="mb-10">
+         <h2 class="text-[#e5e7f6] font-headline text-3xl font-black tracking-tighter shadow-primary drop-shadow-md">Season Operations & Planning</h2>
+         <p class="text-on-surface-variant mt-2 text-sm max-w-2xl">Translate wide-scale seasonal planning recommendations into actionable tactical strike cards. Effortlessly convert agronomy plans to active work orders for automated fleet deployment.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+         
+         <!-- Column 1: Active Task Ledger -->
+         <div class="flex flex-col gap-4">
+            <h3 class="text-xs font-label uppercase tracking-widest text-on-surface-variant flex items-center justify-between border-b border-outline-variant/30 pb-3"><span>Task Ledger</span> <span class="material-symbols-outlined text-[16px]">list_alt</span></h3>
+            
+            <!-- Dynamic Task Ledger -->
+            <div *ngFor="let task of seasonPlanningTasks" 
+                 (click)="toggleSeasonTask(task.id)"
+                 class="bg-surface-container-low/80 backdrop-blur border-l-4 border-y border-r border-outline-variant/20 rounded-xl p-5 hover:bg-surface-container-highest transition-colors cursor-pointer group shadow-lg"
+                 [ngClass]="task.isDone ? 'border-l-emerald-500/60 opacity-60 bg-emerald-500/5' : 
+                           (task.isUrgent ? 'border-l-amber-500/80 bg-amber-500/5' : 'border-l-primary/80')">
+               <div class="flex justify-between items-start mb-2">
+                  <h4 class="font-bold transition-all" 
+                      [ngClass]="task.isDone ? 'text-on-surface-variant line-through' : 
+                                (task.isUrgent ? 'text-amber-400' : 'text-on-surface group-hover:text-primary')">
+                     {{ task.title }}
+                  </h4>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider border transition-colors"
+                        [ngClass]="task.isDone ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 
+                                  (task.isUrgent ? 'bg-amber-500/10 text-amber-500 border-amber-500/20' : 'bg-primary/10 text-primary border-primary/20')">
+                     {{ task.isDone ? 'Completed' : (task.isUrgent ? 'Urgent' : 'Upcoming') }}
+                  </span>
+               </div>
+               <p class="text-xs flex items-center gap-1.5 transition-colors"
+                  [ngClass]="task.isDone ? 'text-on-surface-variant/50' : 'text-on-surface-variant'">
+                  <span class="material-symbols-outlined text-[14px]">
+                     {{ task.isDone ? 'check_circle' : 'location_on' }}
+                  </span> 
+                  {{ task.sector }}
+               </p>
+            </div>
+         </div>
+
+         <!-- Column 2: Strategic Priority Board -->
+         <div class="flex flex-col gap-4">
+            <h3 class="text-xs font-label uppercase tracking-widest text-on-surface-variant flex items-center justify-between border-b border-outline-variant/30 pb-3"><span>Task Engagement</span> <span class="material-symbols-outlined text-[16px]">touch_app</span></h3>
+            
+            <div class="bg-surface-container-low/80 backdrop-blur border border-outline-variant/20 rounded-2xl p-4 min-h-[350px] relative overflow-hidden shadow-xl">
+               <!-- Embedded Grid Background -->
+               <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#69f6b8 1px, transparent 1px); background-size: 20px 20px;"></div>
+               
+               <!-- Interactive Mission Tasks -->
+               <div class="relative z-10 w-full h-full flex flex-col gap-4 justify-center">
+                  <ng-container *ngFor="let task of seasonPlanningTasks">
+                     <div (click)="toggleSeasonTask(task.id)" 
+                          class="w-full p-4 rounded-xl border flex items-center justify-between transition-all duration-300 cursor-pointer group hover:-translate-y-1 hover:shadow-lg"
+                          [ngClass]="task.isDone ? 'bg-[#0f241a] border-emerald-500/30' : 
+                                    (task.isUrgent ? 'bg-[#291b06] border-amber-500/40 shadow-[0_0_15px_rgba(245,158,11,0.15)]' : 'bg-primary/5 border-primary/20 hover:bg-primary/10')">
+                         
+                         <div class="flex items-center gap-4">
+                            <!-- Status Indicator -->
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center border-2 transition-all duration-300"
+                                 [ngClass]="task.isDone ? 'border-emerald-500 text-emerald-500 bg-emerald-500/20' : 
+                                           (task.isUrgent ? 'border-amber-500 text-amber-500 bg-amber-500/20 shadow-[0_0_10px_rgba(245,158,11,0.4)]' : 'border-primary/50 text-primary bg-primary/10')">
+                               <span class="material-symbols-outlined font-bold text-lg" [ngClass]="{'animate-pulse text-amber-300': !task.isDone && task.isUrgent}">
+                                  {{ task.isDone ? 'check_circle' : (task.isUrgent ? 'error' : 'schedule') }}
+                               </span>
+                            </div>
+                            
+                            <div class="flex flex-col">
+                               <h4 class="font-headline font-bold text-sm transition-all" 
+                                   [ngClass]="task.isDone ? 'line-through text-emerald-400/60' : 
+                                             (task.isUrgent ? 'text-amber-400' : 'text-primary')">
+                                  {{ task.title }}
+                               </h4>
+                               <p class="text-[10px] font-label uppercase tracking-widest mt-1 text-on-surface-variant mix-blend-screen transition-all"
+                                  [ngClass]="{'opacity-50': task.isDone}">
+                                  {{ task.sector }} • {{ task.type }}
+                               </p>
+                            </div>
+                         </div>
+                         
+                         <!-- Done Status Label -->
+                         <div class="flex flex-col items-end">
+                            <span class="text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded border transition-colors duration-300"
+                                  [ngClass]="task.isDone ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' : 
+                                            (task.isUrgent ? 'bg-amber-500/20 text-amber-400 border-amber-500/50 blink-slow' : 'bg-primary/10 text-primary/80 border-primary/30')">
+                               {{ task.isDone ? 'COMPLETED' : (task.isUrgent ? 'URGENT TASK' : 'PLANNED') }}
+                            </span>
+                         </div>
+                     </div>
+                  </ng-container>
+                  
+                  <div class="mt-2 text-center">
+                     <p class="text-[10px] font-label uppercase tracking-widest text-on-surface-variant flex items-center justify-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]">touch_app</span> Click a task to mark completed
+                     </p>
+                  </div>
+               </div>
+            </div>
+         </div>
+
+         <!-- Column 3: Bulk Batch Assignments -->
+         <div class="flex flex-col gap-4">
+            <h3 class="text-xs font-label uppercase tracking-widest text-on-surface-variant flex items-center justify-between border-b border-outline-variant/30 pb-3"><span>Batch Dispatch</span> <span class="material-symbols-outlined text-[16px]">fact_check</span></h3>
+            
+            <div class="bg-surface-container-low/80 backdrop-blur border border-outline-variant/20 rounded-2xl p-5 shadow-xl relative min-h-[400px] flex flex-col">
+               <span class="absolute top-4 right-4 text-[9px] font-label font-bold text-on-surface-variant/50 uppercase tracking-widest">Fleet Cmd</span>
+               
+               <!-- Add Task Input -->
+               <div class="mt-4 mb-4 relative group">
+                  <div class="absolute inset-0 bg-primary/20 blur-md rounded-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"></div>
+                  <input #taskInput (keyup.enter)="newTodoLabel=taskInput.value; addTodoTask(); taskInput.value=''" 
+                         placeholder="Create a batch dispatch order..." 
+                         class="w-full bg-[#050810]/50 border border-primary/30 rounded-xl py-3 pl-4 pr-12 text-xs font-headline text-primary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary/50 placeholder-primary/30 transition-all relative z-10">
+                  <button (click)="newTodoLabel=taskInput.value; addTodoTask(); taskInput.value=''" 
+                          class="absolute right-2 top-1.5 p-1.5 w-8 h-8 flex items-center justify-center text-primary bg-primary/10 hover:bg-primary hover:text-on-primary rounded-lg transition-all z-20 shadow-[0_0_15px_rgba(105,246,184,0.1)] hover:shadow-[0_0_15px_rgba(105,246,184,0.5)]">
+                     <span class="material-symbols-outlined text-[18px]">add</span>
+                  </button>
+               </div>
+
+               <div class="flex flex-col gap-3 overflow-y-auto max-h-[280px] custom-scrollbar pr-1">
+                  <!-- Dynamic Task Rows -->
+                  <label *ngFor="let task of batchTasks" 
+                         class="flex justify-between items-center group cursor-pointer p-4 rounded-xl transition-all duration-300 border hover:-translate-y-0.5 hover:shadow-md"
+                         [ngClass]="task.completed ? 'bg-[#0f241a] border-emerald-500/30' : 'bg-primary/5 border-primary/20 hover:bg-primary/10'">
+                     <div class="flex items-center gap-4">
+                        <div class="relative flex items-center justify-center">
+                           <input type="checkbox" [checked]="task.completed" (change)="toggleTodoTask(task.id)" class="peer opacity-0 absolute w-full h-full cursor-pointer z-10">
+                           <div class="w-8 h-8 rounded-full flex items-center justify-center border-2 transition-all duration-300"
+                                [ngClass]="task.completed ? 'border-emerald-500 text-emerald-500 bg-emerald-500/20' : 'border-primary/50 text-primary bg-primary/10'">
+                              <span class="material-symbols-outlined font-bold text-sm">
+                                 {{ task.completed ? 'check' : 'radio_button_unchecked' }}
+                              </span>
+                           </div>
+                        </div>
+                        <div class="flex flex-col">
+                           <span class="text-xs font-headline font-bold transition-all" 
+                                 [ngClass]="task.completed ? 'line-through text-emerald-400/60' : 'text-primary'">
+                              {{ task.label }}
+                           </span>
+                           <span class="text-[9px] font-label mix-blend-screen uppercase tracking-widest mt-0.5 transition-all text-on-surface-variant" 
+                                 [ngClass]="{'opacity-50 text-emerald-400/50': task.completed}">
+                              {{ task.completed ? 'DISPATCHED' : 'Group ' + task.group + ' • Tactical' }}
+                           </span>
+                        </div>
+                     </div>
+                     <button (click)="deleteTodoTask(task.id); $event.preventDefault(); $event.stopPropagation()" 
+                           class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-error/20 border border-transparent hover:border-error/30 text-outline-variant/60 hover:text-error transition-all opacity-0 group-hover:opacity-100 z-20">
+                        <span class="material-symbols-outlined text-[16px]">delete</span>
+                     </button>
+                  </label>
+
+                  <div *ngIf="batchTasks.length === 0" class="flex flex-col items-center justify-center py-10 opacity-30">
+                     <span class="material-symbols-outlined text-4xl mb-2 text-primary">assignment_turned_in</span>
+                     <p class="text-[10px] font-label uppercase tracking-widest text-primary">All Dispatches Clear</p>
+                  </div>
+               </div>
+               
+               <div class="mt-auto pt-6 flex gap-3">
+                  <button class="flex-1 py-3 border border-outline-variant/40 text-on-surface-variant hover:text-primary hover:border-primary/60 hover:bg-primary/5 rounded-xl font-headline font-bold text-[10px] uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-sm">
+                     <span class="material-symbols-outlined text-[14px]">edit_calendar</span> Shift Date
+                  </button>
+                  <button class="flex-1 py-3 bg-primary text-on-primary border border-primary hover:scale-[1.02] rounded-xl font-headline font-bold text-[10px] uppercase tracking-widest transition-all flex justify-center items-center gap-1.5 shadow-[0_0_20px_rgba(105,246,184,0.3)]">
+                     <span class="material-symbols-outlined text-[14px]">bolt</span> Execute Batch
+                  </button>
+               </div>
+            </div>
+         </div>
+
+      </div>
+   </div>
+</div>
+
+<div *ngIf="activeTab === 'scheduling-hub'" class="pt-32 px-8 pb-8 h-full overflow-y-auto w-full animate-[fadeIn_0.5s_ease-out]">
+   <div class="max-w-7xl mx-auto">
+      
+      <!-- Hub Secondary Header -->
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
+         <div>
+            <h2 class="text-on-surface font-headline text-3xl font-black tracking-tighter drop-shadow-md">Operational Scheduling Hub</h2>
+            <p class="text-on-surface-variant text-sm mt-1">Cross-reference master plans with site-level IoT and fleet availability logs.</p>
+         </div>
+         <div class="bg-surface-container-low border border-outline-variant/30 rounded-2xl p-2 flex gap-2">
+            <button *ngFor="let field of myFields.slice(0,3)" 
+                    (click)="selectedFieldForScheduling = field.name"
+                    [ngClass]="selectedFieldForScheduling === field.name ? 'bg-primary/20 text-primary border-primary/30 shadow-lg' : 'text-on-surface-variant hover:text-on-surface border-transparent'"
+                    class="px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest border transition-all">
+               {{ field.name.split(' ')[1] }}
+            </button>
+         </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+         
+         <!-- LEFT COL: Strategy Selection & Budget (Inspired by the 'Input Selection' area) -->
+         <div class="lg:col-span-4 flex flex-col gap-6">
+            <div class="bg-surface-container-low/90 backdrop-blur-md rounded-2xl border border-outline-variant/20 p-6 shadow-xl h-fit">
+               <h3 class="text-on-surface font-headline font-bold text-sm mb-6 flex items-center justify-between"><span>Input Strategy</span> <span class="material-symbols-outlined text-primary/60">settings_suggest</span></h3>
+               <div class="flex flex-col gap-3">
+                  <div *ngFor="let strategy of strategies" 
+                       (click)="schedulingStrategy = strategy.id"
+                       class="p-4 rounded-2xl border cursor-pointer transition-all hover:translate-x-1"
+                       [ngClass]="schedulingStrategy === strategy.id ? 'bg-primary/5 border-primary shadow-[0_0_15px_rgba(105,246,184,0.1)]' : 'bg-surface-container-highest/30 border-outline-variant/50 hover:border-outline-variant'">
+                     <div class="flex items-center justify-between mb-1">
+                        <span class="text-xs font-black uppercase tracking-widest" [ngClass]="strategy.color">{{ strategy.label }}</span>
+                        <span class="material-symbols-outlined text-[18px]" *ngIf="schedulingStrategy === strategy.id">check_circle</span>
+                     </div>
+                     <p class="text-[10px] text-on-surface-variant">{{ strategy.desc }}</p>
+                  </div>
+               </div>
+               
+               <div class="mt-8 pt-6 border-t border-outline-variant/20">
+                  <div class="flex justify-between items-center mb-4">
+                     <span class="text-xs text-on-surface-variant font-medium">Estimated Seasonal Cost</span>
+                     <span class="text-sm font-bold text-on-surface">$3,420<span class="text-[10px] text-on-surface-variant/50 font-normal ml-1">/HA</span></span>
+                  </div>
+                  <button (click)="syncStrategy()" class="w-full py-3 bg-primary text-on-primary rounded-xl text-xs font-black uppercase tracking-widest hover:shadow-[0_0_20px_rgba(105,246,184,0.4)] transition-all active:scale-95">Synchronize Strategy</button>
+               </div>
+            </div>
+
+            <!-- Fleet / Asset Availability (Something "Great" to add) -->
+            <div class="bg-surface-container-low/90 backdrop-blur-md rounded-2xl border border-outline-variant/20 p-6 shadow-xl">
+               <h3 class="text-on-surface font-headline font-bold text-sm mb-4">Autonomous Fleet Status</h3>
+               <div class="flex flex-col gap-4">
+                  <div class="flex items-center justify-between">
+                     <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-surface-container-highest border border-outline-variant flex items-center justify-center">
+                           <span class="material-symbols-outlined text-[18px]">agriculture</span>
+                        </div>
+                        <span class="text-xs font-bold">Harvester Alpha</span>
+                     </div>
+                     <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                     <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-surface-container-highest border border-outline-variant flex items-center justify-center">
+                           <span class="material-symbols-outlined text-[18px]">precision_manufacturing</span>
+                        </div>
+                        <span class="text-xs font-bold text-on-surface-variant">UAV-04 (Charging)</span>
+                     </div>
+                     <span class="w-2 h-2 rounded-full bg-outline-variant"></span>
+                  </div>
+               </div>
+            </div>
+         </div>
+
+         <!-- CENTER COL: Task Execution Ledger (The 'Todo' list from Agworld) -->
+         <div class="lg:col-span-8 flex flex-col gap-6">
+            <div class="bg-surface-container-low border border-outline-variant/20 rounded-2xl p-6 shadow-xl min-h-[500px]">
+               <div class="flex justify-between items-center mb-8 border-b border-outline-variant/10 pb-4">
+                  <div>
+                     <h3 class="text-on-surface font-headline font-bold text-sm">Deployment Ledger</h3>
+                     <p class="text-[10px] text-on-surface-variant mt-0.5 lowercase tracking-wider">Timeline tracking actual vs planned metrics</p>
+                  </div>
+                  <div class="flex gap-2">
+                     <button class="p-2 hover:bg-surface-container-highest rounded-lg transition-colors border border-transparent hover:border-outline-variant">
+                        <span class="material-symbols-outlined text-[18px]">filter_list</span>
+                     </button>
+                     <button class="p-2 hover:bg-surface-container-highest rounded-lg transition-colors border border-transparent hover:border-outline-variant">
+                        <span class="material-symbols-outlined text-[18px]">calendar_today</span>
+                     </button>
+                  </div>
+               </div>
+
+               <div class="flex flex-col gap-6">
+                  <div *ngFor="let activity of operationalActivities" 
+                       (click)="selectActivity(activity.id)"
+                       class="group bg-surface-container-highest/20 rounded-2xl border border-outline-variant/10 p-5 hover:border-primary/30 transition-all hover:bg-surface-container-highest/40 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer"
+                       [ngClass]="selectedActivityId === activity.id ? 'ring-2 ring-primary/40 bg-primary/5 border-primary/20' : ''">
+                     <div class="flex items-center gap-5">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover:rotate-6" 
+                             [ngClass]="activity.color">
+                           <span class="material-symbols-outlined text-[24px]" [style.font-variation-settings]="'\'FILL\' 1'">{{ activity.icon }}</span>
+                        </div>
+                        <div>
+                           <h4 class="font-bold text-on-surface transition-colors" [ngClass]="{'text-primary': selectedActivityId === activity.id}">{{ activity.type }}</h4>
+                           <p class="text-[10px] uppercase font-label font-bold tracking-widest mt-1 opacity-60">{{ activity.status }} • {{ activity.plan }}</p>
+                        </div>
+                     </div>
+                     
+                     <div class="flex flex-col md:items-end gap-2">
+                        <div class="flex items-center gap-3">
+                           <div class="flex flex-col items-end">
+                              <span class="text-[9px] uppercase font-label font-black text-primary/70">Progress</span>
+                              <span class="text-on-surface font-headline font-bold text-sm tracking-tighter">{{ activity.progress }}%</span>
+                           </div>
+                           <div class="w-24 bg-surface-container-highest h-2 rounded-full overflow-hidden border border-outline-variant/5">
+                              <div class="h-full bg-primary shadow-[0_0_10px_rgba(105,246,184,0.4)] transition-all duration-1000" [style.width]="activity.progress + '%'"></div>
+                           </div>
+                        </div>
+                        <div class="flex gap-4 items-center">
+                           <div class="flex flex-col items-end">
+                              <span class="text-[9px] uppercase font-label text-on-surface-variant">Actual Application</span>
+                              <span class="text-on-surface font-bold text-xs">{{ activity.actual }}<span class="text-[9px] text-on-surface-variant font-normal ml-0.5">/ha</span></span>
+                           </div>
+                           <button (click)="incrementProgress(activity.id, $event)" title="Increment Progress (+5%)" class="bg-surface-container-lowest p-2 rounded-lg border border-outline-variant/30 hover:bg-primary/20 hover:border-primary/50 transition-all group-hover:shadow-glow active:scale-90">
+                              <span class="material-symbols-outlined text-[18px]">add</span>
+                           </button>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+
+               <!-- Comparison & Verification Section (Inspired by Agworld 'Recommendation' Detail) -->
+               <div class="mt-12 bg-[#0d121c] rounded-2xl p-6 border-l-4 border-emerald-400 border-y border-r border-outline-variant/15 shadow-inner">
+                  <div class="flex justify-between items-center mb-6">
+                     <h4 class="text-xs uppercase font-label font-bold tracking-widest text-emerald-400 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">verified</span> Historical Application Log
+                     </h4>
+                     <button class="text-[10px] text-on-surface-variant hover:text-primary underline">Download CSV Report</button>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                     <div *ngFor="let log of fieldResourceLogs" class="bg-surface-container-low/50 border border-outline-variant/20 rounded-xl p-4 flex flex-col gap-3 group/log transition-all">
+                        <div class="flex justify-between items-start">
+                           <p class="text-xs font-bold text-on-surface group-hover/log:text-primary transition-colors">{{ log.title }}</p>
+                           <span class="text-[10px] font-bold text-emerald-400 bg-emerald-400/10 px-1.5 py-0.5 rounded border border-emerald-400/20 uppercase tracking-tighter">{{ log.status }}</span>
+                        </div>
+                        <div class="flex justify-between items-end border-t border-outline-variant/10 pt-3">
+                           <div>
+                              <p class="text-[9px] uppercase font-label text-on-surface-variant">Completed On</p>
+                              <p class="text-xs font-medium">{{ log.date }}</p>
+                           </div>
+                           <div class="text-right">
+                              <p class="text-[9px] uppercase font-label text-on-surface-variant">Flow Rate</p>
+                              <p class="text-xs font-bold text-on-surface">{{ log.rate }}</p>
+                           </div>
+                        </div>
+                     </div>
+                     
+                     <!-- New Log Scaffolding (Functional manual log) -->
+                     <button (click)="openManualLog()" class="border-2 border-dashed border-outline-variant/30 rounded-xl p-4 flex flex-col items-center justify-center gap-2 text-on-surface-variant hover:border-primary/50 hover:text-primary transition-all group/new bg-surface-container-highest/10">
+                        <span class="material-symbols-outlined text-lg group-hover/new:scale-125 transition-transform">post_add</span>
+                        <span class="text-[10px] uppercase font-label font-bold tracking-widest">Manual Data Entry</span>
+                     </button>
+                  </div>
+               </div>
+            </div>
+         </div>
+
+      </div>
+
+   </div>
+</div>
+
+<aside *ngIf="activeTab === 'mission-control'" class="w-80 h-screen bg-surface-container-low border-l border-outline-variant/15 p-6 flex flex-col gap-8 z-30">
+<div class="mt-16">
+<div class="flex justify-between items-end mb-4">
+<h3 class="font-headline font-bold text-on-surface text-lg">Critical Level Alerts</h3>
+<span class="font-label text-[10px] text-tertiary-container animate-pulse">LIVE POLLING</span>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Toxic Lime Alert -->
+<div class="p-4 bg-tertiary-container/5 rounded-xl border-l-4 border-tertiary-container flex gap-4 items-start">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<p class="font-headline font-bold text-sm text-tertiary-container">Phosphate Depletion</p>
+<p class="text-[11px] text-on-surface-variant mt-1">Sector 4C - Grid 12 reported levels below 3.5% threshold.</p>
+<p class="font-label text-[9px] mt-2 text-on-surface-variant/60">REACTION REQUIRED: HIGH</p>
+</div>
+</div>
+<div class="p-4 bg-surface-container-highest rounded-xl flex gap-4 items-start border border-outline-variant/10">
+<span class="material-symbols-outlined text-on-surface-variant">sensors_off</span>
+<div>
+<p class="font-headline font-bold text-sm text-on-surface">Sensor Offline</p>
+<p class="text-[11px] text-on-surface-variant mt-1">Node #921 (UAV Hub) lost heartbeat 4m ago.</p>
+<p class="font-label text-[9px] mt-2 text-on-surface-variant/60">REACTION REQUIRED: MED</p>
+</div>
+</div>
+</div>
+</div>
+<div class="flex-grow flex flex-col">
+<h3 class="font-headline font-bold text-on-surface text-lg mb-4">Planned Gross Margin Strategy</h3>
+<div class="flex-grow bg-surface-container-lowest/50 rounded-2xl border border-outline-variant/10 p-4 relative overflow-hidden flex flex-col justify-end">
+<div class="absolute inset-0 flex items-end px-2 gap-1.5 h-32 bottom-8">
+<div class="flex-1 bg-primary/20 rounded-t-sm h-[40%]"></div>
+<div class="flex-1 bg-primary/30 rounded-t-sm h-[55%]"></div>
+<div class="flex-1 bg-primary/40 rounded-t-sm h-[45%]"></div>
+<div class="flex-1 bg-primary/50 rounded-t-sm h-[70%]"></div>
+<div class="flex-1 bg-primary/60 rounded-t-sm h-[85%]"></div>
+<div class="flex-1 bg-primary rounded-t-sm h-[95%] cyber-glow"></div>
+<div class="flex-1 bg-primary/40 rounded-t-sm h-[60%]"></div>
+</div>
+<div class="flex justify-between font-label text-[9px] text-on-surface-variant mt-2 border-t border-outline-variant/10 pt-4">
+<span>JAN</span><span>MAR</span><span>MAY</span><span>JUL</span><span>SEP</span><span>NOV</span>
+</div>
+<div class="mt-6 flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<p class="font-label text-[10px] text-on-surface-variant">ESTIMATED REVENUE</p>
+<p class="font-headline font-bold text-primary text-sm">+$2.4M</p>
+</div>
+<div class="flex justify-between items-center">
+<p class="font-label text-[10px] text-on-surface-variant">YIELD VARIANCE</p>
+<p class="font-headline font-bold text-on-surface text-sm">0.42%</p>
+</div>
+</div>
+</div>
+</div>
+<footer class="mt-auto pt-6 border-t border-outline-variant/10">
+<div class="flex flex-col gap-2">
+<p class="font-label text-[10px] text-on-surface-variant uppercase tracking-tighter">System Integrity</p>
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="text-[10px] font-medium text-on-surface-variant">All Protocols Secure | ASX: CT1</span>
+</div>
+</div>
+</footer>
+</aside>
+
+
+  <!-- Floating Action Button for Photo/Query Capture -->
+  <button (click)="openPhotoQuery()" class="fixed bottom-10 right-10 z-[100] bg-gradient-to-br from-emerald-500 to-teal-600 text-white rounded-full p-4 shadow-[0_10px_25px_-5px_rgba(52,211,153,0.6)] hover:scale-110 hover:shadow-[0_15px_35px_-5px_rgba(52,211,153,0.8)] transition-all duration-300 group flex items-center justify-center">
+    <svg class="w-8 h-8 text-white group-hover:animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+  </button>
+
+  <!-- Photo Query Modal -->
+  <div *ngIf="showPhotoQueryModal" class="fixed inset-0 z-[110] flex items-center justify-center p-4 bg-[#0a0e18]/80 backdrop-blur-sm transition-opacity">
+    <div class="bg-surface-container-high border border-outline-variant/30 rounded-3xl w-full max-w-md overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.5)] flex flex-col transform transition-all">
+      <div class="p-4 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/50">
+        <h3 class="text-lg font-headline font-bold text-on-surface flex items-center gap-2"><span class="text-primary">📷</span> Capture Evidence</h3>
+        <button (click)="closePhotoQuery()" class="text-on-surface-variant hover:text-on-surface transition-colors">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form (submit)="submitPhotoQuery($event)" class="p-5 flex flex-col gap-4">
+        
+        <div class="w-full h-48 bg-surface rounded-xl border-2 border-dashed border-outline-variant/50 flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors group">
+          <svg class="w-10 h-10 text-on-surface-variant group-hover:text-primary transition-colors mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path></svg>
+          <span class="text-sm font-label text-on-surface-variant group-hover:text-primary">Tap to Use Camera</span>
+          <span class="text-[10px] font-label text-on-surface-variant/60 mt-1">GPS metadata synced</span>
+        </div>
+
+        <div>
+           <label class="block text-xs font-label text-on-surface-variant mb-1">Observation Log</label>
+           <textarea rows="3" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-lg p-3 text-sm font-body text-on-surface focus:outline-none focus:border-primary placeholder-on-surface-variant/50" placeholder="Describe the issue..."></textarea>
+        </div>
+
+        <button type="submit" class="w-full mt-2 bg-primary text-on-primary font-headline font-bold py-3 px-4 rounded-xl shadow-[0_0_15px_rgba(105,246,184,0.3)] hover:scale-105 transition-all">Submit Log</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manual Log Entry Modal -->
+  <div *ngIf="showManualLogModal" class="fixed inset-0 z-[115] flex items-center justify-center p-4 bg-[#0a0e18]/90 backdrop-blur-md transition-opacity animate-[fadeIn_0.3s_ease-out]">
+    <div class="bg-surface-container-high border border-outline-variant/30 rounded-3xl w-full max-w-sm overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.7)] flex flex-col">
+      <div class="p-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/20">
+        <div>
+          <h3 class="text-sm font-headline font-black text-on-surface tracking-tighter uppercase">Application Record</h3>
+          <p class="text-[9px] text-primary/60 font-bold uppercase tracking-widest mt-0.5">Tactical Deployment Sync</p>
+        </div>
+        <button (click)="closeManualLog()" class="text-on-surface-variant hover:text-on-surface p-1.5 transition-colors">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-5">
+        <div class="space-y-1.5">
+           <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Activity Title</label>
+           <input #logTitle (input)="newLog.title = logTitle.value" 
+                  placeholder="e.g., Nitrogen Boost" 
+                  class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+           <div class="space-y-1.5">
+              <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Date</label>
+              <input #logDate (input)="newLog.date = logDate.value" [value]="newLog.date"
+                     class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+           </div>
+           <div class="space-y-1.5">
+              <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Flow Rate</label>
+              <input #logRate (input)="newLog.rate = logRate.value" 
+                     placeholder="100 L/ha" 
+                     class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+           </div>
+        </div>
+
+        <div class="bg-primary/5 border border-primary/20 rounded-xl p-3 flex gap-3 items-center mt-2">
+           <span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+           <p class="text-[10px] text-on-surface-variant leading-tight">This log will be cryptographically hashed to the seasonal master ledger for compliance verification.</p>
+        </div>
+
+        <button (click)="submitManualLog()" 
+                class="w-full py-3.5 bg-primary text-on-primary font-headline font-black text-xs uppercase tracking-widest rounded-xl shadow-lg hover:shadow-[0_0_15px_rgba(105,246,184,0.4)] hover:scale-[1.02] transition-all mt-2 active:scale-95">
+          Commit Record
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Agronomy Analyst (Photo Queries) Landing Page -->
+  <div *ngIf="activeTab === 'photo-queries'" class="pt-32 px-8 pb-8 h-full overflow-y-auto w-full animate-[fadeIn_0.5s_ease-out]">
+     <div class="max-w-7xl mx-auto h-full flex flex-col xl:flex-row gap-6">
+        
+        <!-- Sidebar: Chat Sessions + Confidence -->
+        <div class="xl:w-80 flex flex-col gap-4">
+           <!-- New Scan Button -->
+           <button (click)="addNewChatSession()"
+                   class="w-full py-4 bg-primary/10 border-2 border-dashed border-primary/40 text-primary hover:bg-primary/20 hover:border-primary rounded-2xl font-headline font-black text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2 group shadow-lg hover:shadow-[0_0_15px_rgba(105,246,184,0.2)]">
+              <span class="material-symbols-outlined text-lg group-hover:scale-125 transition-transform">add_circle</span>
+              New Scan Session
+           </button>
+
+           <!-- Sessions List -->
+           <div class="bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/30 rounded-3xl shadow-xl overflow-hidden">
+              <div class="px-5 pt-5 pb-3 border-b border-outline-variant/15 flex items-center gap-2">
+                 <span class="material-symbols-outlined text-primary text-base">chat</span>
+                 <h3 class="text-on-surface font-headline font-black text-xs uppercase tracking-widest">Scan Sessions</h3>
+              </div>
+              <div class="flex flex-col divide-y divide-outline-variant/10 max-h-[380px] overflow-y-auto custom-scrollbar">
+                 <button *ngFor="let session of chatSessions"
+                         (click)="selectChatSession(session.id)"
+                         class="w-full text-left p-4 transition-all group relative"
+                         [ngClass]="activeChatSessionId === session.id ? 'bg-primary/10 border-l-4 border-primary' : 'hover:bg-surface-container-highest border-l-4 border-transparent'">
+                    <!-- Active indicator -->
+                    <div *ngIf="activeChatSessionId === session.id" class="absolute top-3 right-3 w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+                    
+                    <div class="flex items-start gap-3">
+                       <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
+                            [ngClass]="session.status === 'WARNING' ? 'bg-amber-500/10 border border-amber-500/30' : session.status === 'NEW' ? 'bg-primary/10 border border-primary/30' : 'bg-surface-container-highest border border-outline-variant/20'">
+                          <span class="material-symbols-outlined text-base"
+                                [ngClass]="session.status === 'WARNING' ? 'text-amber-500' : session.status === 'NEW' ? 'text-primary' : 'text-on-surface-variant'">
+                             {{ session.status === 'WARNING' ? 'warning' : session.status === 'NEW' ? 'add_circle' : 'biotech' }}
+                          </span>
+                       </div>
+                       <div class="flex-grow min-w-0">
+                          <p class="text-xs font-bold truncate transition-colors"
+                             [ngClass]="activeChatSessionId === session.id ? 'text-primary' : 'text-on-surface group-hover:text-on-surface'">
+                             {{ session.name }}
+                          </p>
+                          <p class="text-[9px] text-on-surface-variant uppercase tracking-widest mt-0.5">{{ session.sector }}</p>
+                          <div class="flex items-center gap-2 mt-2">
+                             <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded-md border"
+                                   [ngClass]="session.status === 'WARNING' ? 'text-amber-500 border-amber-500/30 bg-amber-500/10' : session.status === 'NEW' ? 'text-primary border-primary/30 bg-primary/10' : session.status === 'NOMINAL' ? 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10' : 'text-on-surface-variant border-outline-variant/20 bg-surface-container-highest'">
+                                {{ session.status }}
+                             </span>
+                             <span class="text-[9px] text-on-surface-variant/50">{{ session.timestamp }}</span>
+                          </div>
+                       </div>
+                    </div>
+                 </button>
+              </div>
+           </div>
+
+           <!-- Confidence Widget -->
+           <div class="bg-gradient-to-br from-[#121826]/90 to-[#0a0e18]/90 backdrop-blur-md border border-primary/20 rounded-3xl p-5 shadow-2xl">
+              <h3 class="text-primary font-black text-[10px] uppercase tracking-[0.2em] mb-4">Diagnostic Confidence</h3>
+              <div class="flex flex-col gap-4">
+                 <div *ngFor="let stat of spectralData" class="flex flex-col gap-2">
+                    <div class="flex justify-between items-end">
+                       <span class="text-[9px] font-bold text-on-surface-variant uppercase">{{ stat.label }} Reliability</span>
+                       <span class="text-xs font-black text-on-surface" [ngClass]="stat.color">{{ stat.value * 100 }}%</span>
+                    </div>
+                    <div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden">
+                       <div class="h-full bg-primary transition-all duration-1000" [style.width]="stat.value * 100 + '%'"></div>
+                    </div>
+                 </div>
+              </div>
+           </div>
+        </div>
+
+        <!-- Main Chat Area -->
+        <div class="flex-grow bg-surface-container-low/50 border border-outline-variant/30 rounded-3xl shadow-3xl flex flex-col overflow-hidden h-[700px] backdrop-blur-sm">
+           <!-- Chat Header — shows active session info -->
+           <div class="p-5 border-b border-outline-variant/15 flex justify-between items-center bg-[#1a2130]/30">
+              <div class="flex items-center gap-4">
+                 <div class="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/30 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-primary text-2xl animate-pulse">psychology</span>
+                 </div>
+                 <div>
+                    <h2 class="text-on-surface font-headline font-black text-lg tracking-tighter leading-tight">{{ activeChatSession?.name ?? 'Agronomy AI Analyst' }}</h2>
+                    <p class="text-[10px] text-primary/60 font-bold uppercase tracking-widest">{{ activeChatSession?.sector ?? 'LEXICON-G3 COGNITIVE ENGINE' }}</p>
+                 </div>
+              </div>
+              <div class="flex items-center gap-3">
+                 <div class="h-9 px-3 bg-surface-container-highest border border-outline-variant/30 rounded-xl flex items-center gap-2">
+                    <div class="w-2 h-2 rounded-full bg-primary animate-ping"></div>
+                    <span class="text-[10px] font-black uppercase tracking-tight">Active Scan</span>
+                 </div>
+              </div>
+           </div>
+
+           <!-- Rolling Scan Sessions Ticker -->
+           <div class="overflow-hidden border-b border-outline-variant/10 bg-black/20 py-2 px-4">
+              <div class="flex gap-6 animate-[marquee_20s_linear_infinite] whitespace-nowrap w-max">
+                 <span *ngFor="let session of chatSessions; let i = index"
+                       (click)="selectChatSession(session.id)"
+                       class="inline-flex items-center gap-2 text-[9px] font-black uppercase tracking-widest cursor-pointer px-3 py-1 rounded-full border transition-all"
+                       [ngClass]="activeChatSessionId === session.id ? 'bg-primary/15 border-primary/40 text-primary' : 'text-on-surface-variant/60 border-outline-variant/20 hover:border-primary/30 hover:text-on-surface-variant'">
+                    <span class="w-1.5 h-1.5 rounded-full"
+                          [ngClass]="session.status === 'WARNING' ? 'bg-amber-500 animate-pulse' : session.status === 'CRITICAL' ? 'bg-red-500 animate-ping' : 'bg-primary'"></span>
+                    {{ session.name }} · {{ session.sector }}
+                 </span>
+                 <!-- Duplicate for seamless loop -->
+                 <span *ngFor="let session of chatSessions"
+                       (click)="selectChatSession(session.id)"
+                       class="inline-flex items-center gap-2 text-[9px] font-black uppercase tracking-widest cursor-pointer px-3 py-1 rounded-full border text-on-surface-variant/60 border-outline-variant/20 hover:border-primary/30 hover:text-on-surface-variant transition-all">
+                    <span class="w-1.5 h-1.5 rounded-full bg-on-surface-variant/30"></span>
+                    {{ session.name }} · {{ session.sector }}
+                 </span>
+              </div>
+           </div>
+
+           <!-- Chat Messages Scroll Area -->
+           <div class="flex-grow overflow-y-auto p-6 flex flex-col gap-5 custom-scrollbar scroll-smooth" style="background: radial-gradient(ellipse at top, rgba(105,246,184,0.03) 0%, transparent 60%)">
+              <div *ngFor="let msg of photoChatHistory" 
+                   class="flex flex-col animate-[fadeIn_0.4s_ease-out]"
+                   [ngClass]="msg.type === 'user' ? 'items-end' : 'items-start'">
+
+                 <!-- AI Avatar -->
+                 <div *ngIf="msg.type === 'ai'" class="flex items-start gap-3 max-w-[88%]">
+                    <div class="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                       <span class="material-symbols-outlined text-primary text-sm">psychology</span>
+                    </div>
+                    <div class="flex flex-col gap-2 flex-grow">
+                       <!-- Tag badge -->
+                       <div *ngIf="msg.tag" class="flex items-center gap-2">
+                          <span class="text-[9px] font-black uppercase px-2 py-0.5 rounded border tracking-widest"
+                                [ngClass]="msg.tag === 'CRITICAL' ? 'text-red-400 border-red-500/30 bg-red-500/10' : msg.tag === 'ALERT' ? 'text-amber-400 border-amber-500/30 bg-amber-500/10' : msg.tag === 'ACTION' ? 'text-blue-400 border-blue-500/30 bg-blue-500/10' : 'text-emerald-400 border-emerald-500/30 bg-emerald-500/10'">
+                             {{ msg.tag }}
+                          </span>
+                          <span *ngIf="msg.confidence" class="text-[9px] text-on-surface-variant/50 font-bold uppercase">Confidence: {{ msg.confidence }}</span>
+                       </div>
+                       <!-- Message bubble -->
+                       <div class="bg-surface-container-high border border-outline-variant/20 rounded-2xl rounded-tl-sm p-4 shadow-lg">
+                          <p class="text-sm leading-relaxed font-body text-on-surface-variant">{{ msg.text }}<span *ngIf="msg.streaming" class="inline-block w-0.5 h-4 bg-primary ml-0.5 animate-pulse align-middle"></span></p>
+                       </div>
+                       <span class="text-[9px] text-on-surface-variant/40 font-mono ml-1">LEXICON-G3 · {{ msg.timestamp }}</span>
+                    </div>
+                 </div>
+
+                 <!-- User message -->
+                 <div *ngIf="msg.type === 'user'" class="flex items-end gap-2 max-w-[80%]">
+                    <div class="flex flex-col gap-1 items-end">
+                       <div *ngIf="msg.image" class="w-56 h-36 rounded-2xl overflow-hidden border border-primary/30 shadow-lg relative">
+                          <img src="https://images.unsplash.com/photo-1592982537447-7440770cbfc9?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover">
+                          <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                          <span class="absolute bottom-2 left-2 text-[8px] font-black text-white/70 uppercase tracking-widest">📍 GPS Attached</span>
+                       </div>
+                       <div class="bg-primary/20 border border-primary/30 rounded-2xl rounded-br-sm px-4 py-3 shadow-lg">
+                          <p class="text-sm font-body text-on-surface">{{ msg.text }}</p>
+                       </div>
+                       <span class="text-[9px] text-on-surface-variant/40 font-mono mr-1">You · {{ msg.timestamp }}</span>
+                    </div>
+                    <div class="w-7 h-7 rounded-lg bg-surface-container-highest border border-outline-variant/20 flex items-center justify-center flex-shrink-0">
+                       <span class="material-symbols-outlined text-on-surface-variant text-sm">person</span>
+                    </div>
+                 </div>
+              </div>
+
+              <!-- AI Thinking indicator -->
+              <div *ngIf="isAnalyzing" class="flex items-start gap-3 self-start animate-[fadeIn_0.3s_ease-out]">
+                 <div class="w-8 h-8 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined text-primary text-sm animate-spin">data_thresholding</span>
+                 </div>
+                 <div class="bg-surface-container-high border border-outline-variant/20 rounded-2xl rounded-tl-sm p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                       <div class="flex gap-1">
+                          <div class="w-1.5 h-1.5 rounded-full bg-primary/50 animate-bounce [animation-delay:0ms]"></div>
+                          <div class="w-1.5 h-1.5 rounded-full bg-primary/70 animate-bounce [animation-delay:150ms]"></div>
+                          <div class="w-1.5 h-1.5 rounded-full bg-primary animate-bounce [animation-delay:300ms]"></div>
+                       </div>
+                    </div>
+                    <p class="text-[10px] font-bold text-primary/70 uppercase tracking-widest animate-pulse">{{ currentAiStatus }}</p>
+                 </div>
+              </div>
+           </div>
+
+           <!-- Premium Input Toolbar -->
+           <div class="border-t border-outline-variant/15 bg-[#0d1220]/80 backdrop-blur-md">
+              <!-- Quick Prompts — visible when input is focused -->
+              <div *ngIf="isInputFocused" class="px-5 pt-4 pb-2 flex gap-2 flex-wrap animate-[slideIn_0.2s_ease-out]">
+                 <button *ngFor="let prompt of quickPrompts" 
+                         (click)="submitAiQuery(prompt.text)"
+                         class="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-3 py-1.5 rounded-full border border-outline-variant/30 bg-surface-container-highest/50 text-on-surface-variant hover:border-primary/50 hover:text-primary hover:bg-primary/10 transition-all">
+                    <span class="material-symbols-outlined text-xs">{{ prompt.icon }}</span>
+                    {{ prompt.label }}
+                 </button>
+              </div>
+
+              <div class="p-4 flex gap-3 items-end">
+                 <!-- Attach -->
+                 <button (click)="openPhotoQuery()" 
+                         class="h-11 w-11 rounded-2xl border flex items-center justify-center flex-shrink-0 transition-all"
+                         [ngClass]="isInputFocused ? 'border-primary/40 bg-primary/10 text-primary' : 'border-outline-variant/30 bg-surface-container-highest text-on-surface-variant hover:text-primary hover:border-primary/30'">
+                    <span class="material-symbols-outlined text-xl">add_a_photo</span>
+                 </button>
+
+                 <!-- Main Input -->
+                 <div class="flex-grow rounded-2xl border transition-all duration-300 flex flex-col overflow-hidden"
+                      [ngClass]="isInputFocused ? 'border-primary/50 bg-primary/5 shadow-[0_0_20px_rgba(105,246,184,0.1)]' : 'border-outline-variant/30 bg-surface-container-low'">
+                    <textarea #chatInputRef
+                              [(ngModel)]="photoQueryInput"
+                              (focus)="isInputFocused = true"
+                              (blur)="isInputFocused = false"
+                              (keydown.enter)="$event.preventDefault(); submitAiQuery()"
+                              placeholder="Describe your field observation… (e.g. yellowing on Sector 3 edges)"
+                              rows="2"
+                              class="w-full bg-transparent px-4 pt-3 pb-1 text-sm font-body text-on-surface placeholder-on-surface-variant/40 resize-none focus:outline-none"></textarea>
+                    <!-- Footer of input box -->
+                    <div class="px-4 pb-2 flex justify-between items-center">
+                       <span class="text-[9px] text-on-surface-variant/30 font-mono">{{ photoQueryInput.length }}/500 · Press Enter to send</span>
+                       <span *ngIf="isInputFocused" class="text-[9px] text-primary/60 font-bold uppercase tracking-widest">↑ Quick prompts</span>
+                    </div>
+                 </div>
+
+                 <!-- Send Button -->
+                 <button (click)="submitAiQuery()"
+                         [disabled]="isAnalyzing || isStreaming || !photoQueryInput.trim()"
+                         class="h-11 w-11 rounded-2xl flex items-center justify-center flex-shrink-0 transition-all font-black text-on-primary shadow-lg disabled:opacity-40 disabled:grayscale"
+                         [ngClass]="photoQueryInput.trim() && !isAnalyzing ? 'bg-primary shadow-[0_0_20px_rgba(105,246,184,0.4)] hover:scale-105 active:scale-95' : 'bg-surface-container-highest'">
+                    <span class="material-symbols-outlined text-xl" [ngClass]="photoQueryInput.trim() ? 'text-on-primary' : 'text-on-surface-variant'">send</span>
+                 </button>
+              </div>
+           </div>
+        </div>
+
+      </div>
+   </div>
+
+   <!-- ═══════════════ FIELD MONITORING HUB PAGE ═══════════════ -->
+   <div *ngIf="activeTab === 'monitoring'" class="pt-32 px-8 pb-12 animate-[fadeIn_0.5s_ease-out] w-full h-full overflow-y-auto custom-scrollbar">
+      <div class="max-w-6xl mx-auto space-y-12">
+         
+         <!-- Monitoring Header & Quick Stats -->
+         <div class="flex flex-col md:flex-row justify-between items-end gap-6">
+            <div>
+               <p class="text-primary font-label text-xs tracking-[0.3em] font-black uppercase mb-3">Live Biosphere Telemetry</p>
+               <h2 class="text-4xl font-headline font-black text-on-surface tracking-tighter">Monitoring Hub <span class="text-primary/40">v3.2</span></h2>
+            </div>
+            <div class="flex gap-4">
+               <div class="bg-surface-container-high border border-outline-variant/20 p-4 rounded-2xl flex items-center gap-4 min-w-[180px]">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/30">
+                     <span class="material-symbols-outlined text-emerald-400">psychology</span>
+                  </div>
+                  <div>
+                     <p class="text-[9px] font-black text-on-surface-variant/60 uppercase">Field Health</p>
+                     <p class="text-xl font-headline font-black text-on-surface">94.8%</p>
+                  </div>
+               </div>
+               <div class="bg-surface-container-high border border-outline-variant/20 p-4 rounded-2xl flex items-center gap-4 min-w-[180px]">
+                  <div class="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/30">
+                     <span class="material-symbols-outlined text-primary">sensors</span>
+                  </div>
+                  <div>
+                     <p class="text-[9px] font-black text-on-surface-variant/60 uppercase">Active Nodes</p>
+                     <p class="text-xl font-headline font-black text-on-surface">112/112</p>
+                  </div>
+               </div>
+            </div>
+         </div>
+
+         <!-- Monitoring Dashboard Grid -->
+         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 pb-20">
+            
+            <!-- Audit Ledger (Left Column) -->
+            <div class="lg:col-span-2 space-y-6">
+               <div class="flex justify-between items-center">
+                  <h4 class="text-xs font-label font-black text-on-surface-variant uppercase tracking-widest">Temporal Audit Ledger</h4>
+                  <span class="text-[10px] text-primary font-bold">LIVE SYNC ACTIVE</span>
+               </div>
+               
+               <div class="flex flex-col gap-4">
+                  <div *ngFor="let log of monitoringLogs" 
+                       class="bg-surface-container-low border border-outline-variant/10 rounded-2xl p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 hover:border-primary/30 transition-all group">
+                     <div class="flex gap-4 items-center">
+                        <div class="w-12 h-12 rounded-2xl flex items-center justify-center border border-outline-variant/30 group-hover:bg-primary/5 group-hover:border-primary/40 transition-all">
+                           <span class="material-symbols-outlined text-primary text-2xl" *ngIf="log.type==='Growth'">eco</span>
+                           <span class="material-symbols-outlined text-primary text-2xl" *ngIf="log.type==='Pest'">bug_report</span>
+                           <span class="material-symbols-outlined text-primary text-2xl" *ngIf="log.type==='Soil'">precision_manufacturing</span>
+                        </div>
+                        <div>
+                           <p class="text-[10px] font-black text-primary uppercase tracking-widest mb-0.5">{{ log.type }} Trace</p>
+                           <h5 class="text-sm font-headline font-black text-on-surface uppercase">{{ log.title }}</h5>
+                           <p class="text-[10px] text-on-surface-variant font-medium mt-1">{{ log.details }}</p>
+                        </div>
+                     </div>
+                     <div class="text-right flex flex-col items-end">
+                        <span class="text-[10px] font-black text-on-surface-variant uppercase mb-1">{{ log.sector }}</span>
+                        <span class="text-[9px] text-on-surface-variant/60 uppercase tracking-widest font-bold">{{ log.date }}</span>
+                        <div class="flex gap-1 mt-2">
+                           <span class="w-1 h-1 rounded-full bg-primary animate-pulse"></span>
+                           <span class="w-1 h-1 rounded-full bg-primary/40"></span>
+                           <span class="w-1 h-1 rounded-full bg-primary/40"></span>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
+            <!-- Visual Metrics (Right Column) -->
+            <div class="space-y-8">
+               
+               <!-- Quick Action Hub -->
+               <div class="bg-surface-container p-6 rounded-3xl border border-outline-variant/20 space-y-4">
+                  <h4 class="text-xs font-label font-black text-on-surface-variant uppercase tracking-widest mb-4">Tactical Data Upload</h4>
+                  <button (click)="openGrowthModal()" class="w-full p-4 rounded-xl bg-surface-container-highest border border-outline-variant/10 hover:border-primary/40 hover:bg-primary/5 transition-all flex items-center gap-4 group">
+                     <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">add_circle</span>
+                     <span class="text-xs font-black text-on-surface uppercase">New Growth Entry</span>
+                  </button>
+                  <button (click)="openPestModal()" class="w-full p-4 rounded-xl bg-surface-container-highest border border-outline-variant/10 hover:border-primary/40 hover:bg-primary/5 transition-all flex items-center gap-4 group">
+                     <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">bug_report</span>
+                     <span class="text-xs font-black text-on-surface uppercase">Log Pest Incident</span>
+                  </button>
+                  <button (click)="openSoilModal()" class="w-full p-4 rounded-xl bg-surface-container-highest border border-outline-variant/10 hover:border-primary/40 hover:bg-primary/5 transition-all flex items-center gap-4 group">
+                     <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">biotech</span>
+                     <span class="text-xs font-black text-on-surface uppercase">Run Deep Soil Scan</span>
+                  </button>
+               </div>
+
+               <!-- Bio-Health Matrix -->
+               <div class="bg-[#0a0e18]/80 backdrop-blur-md p-6 rounded-3xl border border-primary/20 space-y-6 relative overflow-hidden">
+                  <div class="flex justify-between items-center relative z-10">
+                     <h4 class="text-xs font-label font-black text-primary uppercase tracking-widest">Bio-Metric Matrix</h4>
+                     <span class="material-symbols-outlined text-primary text-xl">blur_on</span>
+                  </div>
+                  
+                  <div class="space-y-4 relative z-10">
+                     <div class="flex flex-col gap-1.5">
+                        <div class="flex justify-between text-[10px] font-black uppercase text-on-surface-variant/80">
+                           <span>Canopy Health</span>
+                           <span class="text-primary">82%</span>
+                        </div>
+                        <div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+                           <div class="h-full bg-primary" style="width: 82%"></div>
+                        </div>
+                     </div>
+                     <div class="flex flex-col gap-1.5">
+                        <div class="flex justify-between text-[10px] font-black uppercase text-on-surface-variant/80">
+                           <span>Nutrient Load</span>
+                           <span class="text-emerald-400">96%</span>
+                        </div>
+                        <div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+                           <div class="h-full bg-emerald-400" style="width: 96%"></div>
+                        </div>
+                     </div>
+                     <div class="flex flex-col gap-1.5">
+                        <div class="flex justify-between text-[10px] font-black uppercase text-on-surface-variant/80">
+                           <span>Pathogen Risk</span>
+                           <span class="text-red-500">LOW</span>
+                        </div>
+                        <div class="w-full h-1 bg-surface-container-highest rounded-full overflow-hidden">
+                           <div class="h-full bg-red-500" style="width: 12%"></div>
+                        </div>
+                     </div>
+                  </div>
+
+                  <!-- Ambient Background Glow -->
+                  <div class="absolute -bottom-10 -right-10 w-32 h-32 bg-primary/10 rounded-full blur-[40px]"></div>
+               </div>
+
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <!-- INTERVENTION TRACKING (ACTIONS) -->
+
+   <div *ngIf="activeTab === 'actions'" class="pt-32 px-8 pb-8 h-full overflow-y-auto w-full animate-[fadeIn_0.5s_ease-out]">
+      <div class="max-w-4xl mx-auto flex flex-col items-center">
+         
+         <!-- Empty state/Intro -->
+         <div *ngIf="savedInterventions.length === 0" class="text-center py-20 animate-pulse">
+            <div class="w-24 h-24 bg-primary/10 rounded-full border-2 border-dashed border-primary/30 flex items-center justify-center mx-auto mb-8">
+               <span class="material-symbols-outlined text-4xl text-primary/40">settings_suggest</span>
+            </div>
+            <h2 class="text-2xl font-headline font-black text-on-surface tracking-tighter shadow-primary drop-shadow-md">Intervention Tracking</h2>
+            <p class="text-on-surface-variant mt-2 text-sm max-w-md mx-auto">Log and track field interventions. Capture critical deployment meta-data directly for AI-powered compliance analysis.</p>
+         </div>
+
+         <!-- New Action Dropdown -->
+         <div class="relative mt-12 mb-12">
+            <button (click)="toggleActionDropdown()" 
+                    class="px-8 py-3.5 bg-primary text-on-primary rounded-full font-headline font-black uppercase text-xs tracking-widest flex items-center gap-3 shadow-[0_0_30px_rgba(105,246,184,0.3)] hover:scale-105 active:scale-95 transition-all z-50 relative">
+               <span class="material-symbols-outlined text-xl">add</span>
+               New Action
+               <span class="material-symbols-outlined text-lg transform transition-transform" [class.rotate-180]="showActionDropdown">expand_more</span>
+            </button>
+            
+            <!-- Transparent backdrop to close dropdown when clicking outside -->
+            <div *ngIf="showActionDropdown" (click)="showActionDropdown = false" class="fixed inset-0 z-40 bg-transparent"></div>
+
+            <!-- Dropdown menu -->
+            <div *ngIf="showActionDropdown"
+                 class="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-64 bg-surface-container-high border border-outline-variant/30 rounded-2xl shadow-2xl transition-all duration-300 z-[60] overflow-hidden animate-[fadeIn_0.2s_ease-out]">
+               <div class="flex flex-col p-2">
+                  <button (click)="openActionModal('Fertilizer Application')" class="flex items-center gap-3 p-4 rounded-xl hover:bg-primary/10 text-on-surface transition-colors text-left w-full">
+                     <span class="material-symbols-outlined text-primary text-xl">water_drop</span>
+                     <div>
+                        <p class="text-xs font-black uppercase tracking-tight">Fertilizer Application</p>
+                        <p class="text-[9px] text-on-surface-variant uppercase font-bold tracking-widest mt-0.5">Nutrient Deployment</p>
+                     </div>
+                  </button>
+                  <div class="h-px bg-outline-variant/10 mx-4 my-1"></div>
+                  <button (click)="openActionModal('Pesticide/Fungicide')" class="flex items-center gap-3 p-4 rounded-xl hover:bg-primary/10 text-on-surface transition-colors text-left w-full">
+                     <span class="material-symbols-outlined text-primary text-xl">science</span>
+                     <div>
+                        <p class="text-xs font-black uppercase tracking-tight">Pesticide/Fungicide</p>
+                        <p class="text-[9px] text-on-surface-variant uppercase font-bold tracking-widest mt-0.5">Tactical Spray</p>
+                     </div>
+                  </button>
+                  <div class="h-px bg-outline-variant/10 mx-4 my-1"></div>
+                  <button (click)="openActionModal('Irrigation')" class="flex items-center gap-3 p-4 rounded-xl hover:bg-primary/10 text-on-surface transition-colors text-left w-full">
+                     <span class="material-symbols-outlined text-primary text-xl">cloudy_snowing</span>
+                     <div>
+                        <p class="text-xs font-black uppercase tracking-tight">Irrigation</p>
+                        <p class="text-[9px] text-on-surface-variant uppercase font-bold tracking-widest mt-0.5">Hydration Sync</p>
+                     </div>
+                  </button>
+                  <div class="h-px bg-outline-variant/10 mx-4 my-1"></div>
+                  <button (click)="openActionModal('Pruning/Thinning')" class="flex items-center gap-3 p-4 rounded-xl hover:bg-primary/10 text-on-surface transition-colors text-left w-full">
+                     <span class="material-symbols-outlined text-primary text-xl">content_cut</span>
+                     <div>
+                        <p class="text-xs font-black uppercase tracking-tight">Pruning/Thinning</p>
+                        <p class="text-[9px] text-on-surface-variant uppercase font-bold tracking-widest mt-0.5">Canopy Optimization</p>
+                     </div>
+                  </button>
+               </div>
+            </div>
+         </div>
+
+
+         <!-- Saved Interventions List -->
+         <div *ngIf="savedInterventions.length > 0" class="w-full flex flex-col gap-6">
+            <h3 class="text-xs font-label font-black text-on-surface-variant/40 uppercase tracking-[0.2em] self-start">Recent Activity Ledger</h3>
+            
+            <div *ngFor="let intervention of savedInterventions" 
+                 class="w-full bg-surface-container-low/80 backdrop-blur border-l-4 border-l-primary border-y border-r border-outline-variant/20 rounded-2xl p-6 shadow-xl hover:bg-surface-container-high transition-all group animate-[fadeIn_0.5s_ease-out]">
+               <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-5">
+                     <div class="w-12 h-12 rounded-2xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl font-bold">{{ intervention.icon }}</span>
+                     </div>
+                     <div>
+                        <h4 class="text-on-surface font-headline font-black text-sm uppercase tracking-tight">{{ intervention.title }}</h4>
+                        <p class="text-[9px] text-primary font-black uppercase tracking-widest mt-1">{{ intervention.sector }} • {{ intervention.status }}</p>
+                     </div>
+                  </div>
+                  <div class="text-right">
+                     <p class="text-xs font-bold text-on-surface">{{ intervention.dateTime }}</p>
+                     <p class="text-[10px] text-on-surface-variant font-label uppercase tracking-widest mt-1">Op: {{ intervention.operator }}</p>
+                  </div>
+               </div>
+               
+               <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div class="border-l-2 border-outline-variant/30 pl-4 py-1">
+                     <p class="text-xs text-on-surface-variant leading-relaxed line-clamp-2 italic">
+                        {{ intervention.description }}
+                     </p>
+                  </div>
+                  <div class="bg-surface-container-highest/30 rounded-xl p-3 flex flex-col justify-center">
+                     <p class="text-[10px] font-black text-primary/70 uppercase tracking-widest mb-1">Metrics & Parameters</p>
+                     <p class="text-[11px] font-mono text-on-surface tracking-tight">{{ intervention.details }}</p>
+                  </div>
+               </div>
+
+               <div class="mt-4 pt-4 border-t border-outline-variant/10 flex justify-between items-center">
+                  <div class="flex gap-2">
+                     <span class="text-[8px] font-black uppercase px-2 py-0.5 rounded border border-outline-variant/30 text-on-surface-variant/60">GPS AUTH</span>
+                     <span class="text-[8px] font-black uppercase px-2 py-0.5 rounded border border-primary/30 text-primary/70">SYNCED</span>
+                  </div>
+                  <button class="text-[9px] font-black text-primary/60 hover:text-primary uppercase tracking-widest transition-colors flex items-center gap-1">
+                     View Full Log <span class="material-symbols-outlined text-xs">arrow_forward</span>
+                  </button>
+               </div>
+            </div>
+
+         </div>
+
+      </div>
+   </div>
+
+   <!-- ACTION MODAL FORM (Inspired by User-Provided Screenshot) -->
+   <div *ngIf="showActionModal" class="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-[#0a0e18]/90 backdrop-blur-md transition-opacity animate-[fadeIn_0.3s_ease-out]">
+      <div class="bg-surface-container-high border border-outline-variant/30 rounded-3xl w-full max-w-sm overflow-hidden shadow-[0_30px_70px_rgba(0,0,0,0.7)] flex flex-col max-h-[90vh] overflow-y-auto custom-scrollbar">
+         
+         <!-- Modal Header -->
+         <div class="p-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/20 sticky top-0 z-10">
+            <div>
+              <h3 class="text-sm font-headline font-black text-on-surface tracking-tighter uppercase">{{ selectedActionType }}</h3>
+              <p class="text-[9px] text-primary/60 font-bold uppercase tracking-widest mt-0.5">Deployment Intervension Protocol</p>
+            </div>
+            <button (click)="closeActionModal()" class="text-on-surface-variant hover:text-on-surface p-1.5 transition-colors">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+         </div>
+
+         <!-- Modal Body -->
+         <div class="p-6 flex flex-col gap-5">
+            
+            <div class="space-y-1.5">
+               <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Target Sector</label>
+               <select [(ngModel)]="newActionData.sector" 
+                       class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all appearance-none cursor-pointer">
+                  <option *ngFor="let field of myFields" [value]="field.name">{{ field.name }}</option>
+               </select>
+            </div>
+
+            <!-- Fertilizer specific fields -->
+            <ng-container *ngIf="selectedActionType === 'Fertilizer Application'">
+               <div class="grid grid-cols-2 gap-4 animate-[fadeIn_0.3s_ease-out]">
+                  <div class="space-y-1.5">
+                     <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">App Method</label>
+                     <select [(ngModel)]="newActionData.fertilizer.type" 
+                             class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all cursor-pointer">
+                        <option value="Liquid">Liquid</option>
+                        <option value="Granular">Granular</option>
+                        <option value="Foliar">Foliar</option>
+                     </select>
+                  </div>
+                  <div class="space-y-1.5">
+                     <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Dosage</label>
+                     <input [(ngModel)]="newActionData.fertilizer.dosage" 
+                            placeholder="e.g. 120 L/ha" 
+                            class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+                  </div>
+               </div>
+               <div class="space-y-1.5 animate-[fadeIn_0.3s_ease-out]">
+                  <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Product Name</label>
+                  <input [(ngModel)]="newActionData.fertilizer.product" 
+                         placeholder="e.g. Nitrogen Boost G2" 
+                         class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+               </div>
+            </ng-container>
+
+            <!-- Spray specific fields -->
+            <ng-container *ngIf="selectedActionType === 'Pesticide/Fungicide'">
+               <div class="space-y-1.5 animate-[fadeIn_0.3s_ease-out]">
+                  <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Target Pest/Disease</label>
+                  <input [(ngModel)]="newActionData.spray.target" 
+                         placeholder="e.g. Aphids, Rust" 
+                         class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+               </div>
+               <div class="grid grid-cols-2 gap-4 animate-[fadeIn_0.3s_ease-out]">
+                  <div class="space-y-1.5">
+                     <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Application Rate</label>
+                     <input [(ngModel)]="newActionData.spray.rate" 
+                            placeholder="e.g. 2.5 L/ha" 
+                            class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+                  </div>
+                  <div class="space-y-1.5">
+                     <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Water Vol.</label>
+                     <input [(ngModel)]="newActionData.spray.waterVolume" 
+                            placeholder="e.g. 100 L/ha" 
+                            class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+                  </div>
+               </div>
+            </ng-container>
+
+            <!-- Irrigation specific fields -->
+            <ng-container *ngIf="selectedActionType === 'Irrigation'">
+               <div class="grid grid-cols-2 gap-4 animate-[fadeIn_0.3s_ease-out]">
+                  <div class="space-y-1.5">
+                     <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Volume (mm)</label>
+                     <input [(ngModel)]="newActionData.irrigation.volume" 
+                            placeholder="e.g. 15" 
+                            class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+                  </div>
+                  <div class="space-y-1.5">
+                     <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Duration</label>
+                     <input [(ngModel)]="newActionData.irrigation.duration" 
+                            placeholder="e.g. 4h" 
+                            class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+                  </div>
+               </div>
+            </ng-container>
+
+            <!-- Pruning specific fields -->
+            <ng-container *ngIf="selectedActionType === 'Pruning/Thinning'">
+               <div class="grid grid-cols-2 gap-4 animate-[fadeIn_0.3s_ease-out]">
+                  <div class="space-y-1.5">
+                     <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Method</label>
+                     <select [(ngModel)]="newActionData.pruning.method" 
+                             class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all cursor-pointer">
+                        <option value="Manual">Manual</option>
+                        <option value="Mechanical">Mechanical</option>
+                     </select>
+                  </div>
+                  <div class="space-y-1.5">
+                     <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Reason</label>
+                     <input [(ngModel)]="newActionData.pruning.reason" 
+                            placeholder="e.g. Canopy Mgmt" 
+                            class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+                  </div>
+               </div>
+            </ng-container>
+
+            <div class="space-y-1.5">
+               <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Executive Summary / Description</label>
+               <textarea [(ngModel)]="newActionData.description"
+                         rows="2"
+                         placeholder="Key notes for the activity..." 
+                         class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all resize-none"></textarea>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+               <div class="space-y-1.5">
+                  <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Operator</label>
+                  <input [(ngModel)]="newActionData.operator" 
+                         class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+               </div>
+               <div class="space-y-1.5">
+                  <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Date & Time</label>
+                  <input [(ngModel)]="newActionData.dateTime" 
+                         class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:outline-none focus:border-primary/50 transition-all">
+               </div>
+            </div>
+
+            <div class="bg-primary/5 border border-primary/20 rounded-xl p-4 flex gap-4 items-center">
+               <span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+               <p class="text-[9px] text-on-surface-variant leading-relaxed">This record will be cryptographically hashed to the seasonal master ledger for compliance auditing.</p>
+            </div>
+
+            <div class="flex gap-4 mt-2">
+               <button (click)="closeActionModal()" [disabled]="isSyncing"
+                       class="flex-1 py-3.5 border border-outline-variant/30 text-on-surface-variant font-headline font-black text-[10px] uppercase tracking-widest rounded-xl hover:bg-surface-container-highest transition-all">
+                  Cancel
+               </button>
+               <button (click)="submitAction()" [disabled]="isSyncing"
+                       class="flex-[2] py-3.5 bg-primary text-on-primary font-headline font-black text-xs uppercase tracking-widest rounded-xl shadow-[0_10px_30px_rgba(105,246,184,0.3)] hover:shadow-[0_0_20px_rgba(105,246,184,0.4)] hover:scale-[1.02] transition-all active:scale-95 flex items-center justify-center gap-2">
+                  <span *ngIf="isSyncing" class="material-symbols-outlined text-sm animate-spin">refresh</span>
+                  <span *ngIf="!isSyncing">Save Action</span>
+                  <span *ngIf="isSyncing">Syncing...</span>
+               </button>
+            </div>
+         </div>
+      </div>
+   </div>
+   <!-- GROWTH MONITORING MODAL -->
+   <div *ngIf="showGrowthModal" class="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-[#0a0e18]/90 backdrop-blur-md animate-[fadeIn_0.3s_ease-out]">
+      <div class="bg-surface-container-high border border-outline-variant/30 rounded-3xl w-full max-w-sm overflow-hidden flex flex-col max-h-[90vh] shadow-[0_30px_70px_rgba(0,0,0,0.7)]">
+         <div class="p-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/20">
+            <div>
+               <h3 class="text-sm font-headline font-black text-on-surface uppercase">New Growth Entry</h3>
+               <p class="text-[9px] text-primary/60 font-bold uppercase tracking-widest mt-0.5">Phenology Trace</p>
+            </div>
+            <button (click)="showGrowthModal = false" class="text-on-surface-variant hover:text-on-surface p-1.5 transition-colors">
+               <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+         </div>
+         <div class="p-6 flex flex-col gap-6 overflow-y-auto custom-scrollbar">
+            <div class="space-y-3">
+               <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Photo Documentation</label>
+               <div class="grid grid-cols-2 gap-3">
+                  <button class="flex flex-col items-center justify-center p-4 border border-primary/20 bg-primary/5 rounded-2xl hover:bg-primary/10 transition-all gap-2 group">
+                     <span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">add_a_photo</span>
+                     <span class="text-[10px] font-bold text-on-surface">Take Photo</span>
+                  </button>
+                  <button class="flex flex-col items-center justify-center p-4 border border-outline-variant/20 bg-surface-container-low rounded-2xl hover:bg-surface-container-highest transition-all gap-2 group">
+                     <span class="material-symbols-outlined text-on-surface-variant group-hover:scale-110 transition-transform">file_upload</span>
+                     <span class="text-[10px] font-bold text-on-surface-variant">Upload Photos</span>
+                  </button>
+               </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+               <div class="space-y-1.5">
+                  <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Plant Height (cm)</label>
+                  <input [(ngModel)]="newGrowthData.height" type="number" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:border-primary/50 outline-none">
+               </div>
+               <div class="space-y-1.5">
+                  <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Canopy Coverage (%)</label>
+                  <input [(ngModel)]="newGrowthData.canopy" type="number" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:border-primary/50 outline-none">
+               </div>
+            </div>
+
+            <div class="space-y-3">
+               <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Leaf Coloration Issues</label>
+               <div class="flex flex-wrap gap-2">
+                  <button (click)="newGrowthData.issues.yellowing = !newGrowthData.issues.yellowing" 
+                          [ngClass]="newGrowthData.issues.yellowing ? 'bg-amber-500/20 border-amber-500/50 text-amber-500' : 'bg-surface-container-low border-outline-variant/20 text-on-surface-variant'" 
+                          class="px-4 py-2 rounded-full border text-[10px] font-bold uppercase tracking-tight transition-all">Yellowing</button>
+                  <button (click)="newGrowthData.issues.necrosis = !newGrowthData.issues.necrosis" 
+                          [ngClass]="newGrowthData.issues.necrosis ? 'bg-red-500/20 border-red-500/50 text-red-500' : 'bg-surface-container-low border-outline-variant/20 text-on-surface-variant'" 
+                          class="px-4 py-2 rounded-full border text-[10px] font-bold uppercase tracking-tight transition-all">Necrosis</button>
+                  <button (click)="newGrowthData.issues.spotting = !newGrowthData.issues.spotting" 
+                          [ngClass]="newGrowthData.issues.spotting ? 'bg-purple-500/20 border-purple-500/50 text-purple-500' : 'bg-surface-container-low border-outline-variant/20 text-on-surface-variant'" 
+                          class="px-4 py-2 rounded-full border text-[10px] font-bold uppercase tracking-tight transition-all">Spotting</button>
+               </div>
+            </div>
+
+            <div class="space-y-1.5">
+               <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Growth Stage</label>
+               <select [(ngModel)]="newGrowthData.stage" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:border-primary/50 outline-none appearance-none cursor-pointer">
+                  <option value="SEEDLING">SEEDLING</option>
+                  <option value="VEGETATIVE">VEGETATIVE</option>
+                  <option value="FLOWERING">FLOWERING</option>
+                  <option value="RIPENING">RIPENING</option>
+               </select>
+            </div>
+
+            <button (click)="saveGrowthReport()" class="w-full py-4 bg-primary text-on-primary font-headline font-black text-xs uppercase tracking-widest rounded-2xl shadow-lg hover:scale-[1.02] active:scale-95 transition-all mt-2">
+               Save Report
+            </button>
+         </div>
+      </div>
+   </div>
+
+   <!-- PEST MONITORING MODAL -->
+   <div *ngIf="showPestModal" class="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-[#0a0e18]/90 backdrop-blur-md animate-[fadeIn_0.3s_ease-out]">
+      <div class="bg-surface-container-high border border-outline-variant/30 rounded-3xl w-full max-w-sm overflow-hidden flex flex-col max-h-[90vh] shadow-[0_30px_70px_rgba(0,0,0,0.7)]">
+         <div class="p-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface-container-highest/20">
+            <div>
+               <h3 class="text-sm font-headline font-black text-on-surface uppercase">Pest Identification</h3>
+               <p class="text-[9px] text-primary/60 font-bold uppercase tracking-widest mt-0.5">Tactical Damage Report</p>
+            </div>
+            <button (click)="showPestModal = false" class="text-on-surface-variant hover:text-on-surface p-1.5 transition-colors">
+               <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+         </div>
+         <div class="p-6 flex flex-col gap-6 overflow-y-auto custom-scrollbar">
+            <div class="space-y-1.5">
+               <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Damage Assessment</label>
+               <textarea [(ngModel)]="newPestData.damageDescription" rows="3" placeholder="Leaf/Stem damage description..." class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:border-primary/50 outline-none resize-none"></textarea>
+            </div>
+
+            <div class="space-y-1.5">
+               <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Type of Pest</label>
+               <select [(ngModel)]="newPestData.pestType" class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:border-primary/50 outline-none appearance-none cursor-pointer">
+                  <option value="Aphids">Aphids</option>
+                  <option value="Beetles">Beetles</option>
+                  <option value="Caterpillars">Caterpillars</option>
+                  <option value="Rust/Fungal">Rust/Fungal</option>
+               </select>
+            </div>
+
+            <div class="flex items-center gap-3 p-3 border border-outline-variant/20 bg-surface-container-low rounded-xl">
+               <input type="checkbox" [(ngModel)]="newPestData.fungusPresence" class="w-4 h-4 rounded accent-primary bg-surface outline-none">
+               <span class="text-[10px] font-bold text-on-surface-variant uppercase">Fungus/Mildew Presence Detected</span>
+            </div>
+
+            <div class="space-y-1.5">
+               <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase">Frequency/Spread Observations</label>
+               <textarea [(ngModel)]="newPestData.spreadObs" rows="3" placeholder="Notes on spread speed..." class="w-full bg-surface-container-low border border-outline-variant/30 rounded-xl p-3 text-xs font-body text-on-surface focus:border-primary/50 outline-none resize-none"></textarea>
+            </div>
+
+            <div class="flex gap-4 mt-2">
+               <button (click)="showPestModal = false" class="flex-1 py-4 border border-outline-variant/30 text-on-surface-variant font-headline font-black text-[10px] uppercase tracking-widest rounded-2xl hover:bg-surface-container-highest transition-all">Cancel</button>
+               <button (click)="savePestReport()" class="flex-[2] py-4 bg-primary text-on-primary font-headline font-black text-xs uppercase tracking-widest rounded-2xl shadow-lg hover:scale-[1.02] active:scale-95 transition-all">Save Report</button>
+            </div>
+         </div>
+      </div>
+   </div>
+
+   <!-- SOIL MONITORING MODAL -->
+   <div *ngIf="showSoilModal" class="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-[#0a1420]/95 backdrop-blur-xl animate-[fadeIn_0.3s_ease-out]">
+
+      <div class="bg-surface-container-high border border-outline-variant/40 rounded-[2.5rem] w-full max-w-sm overflow-hidden flex flex-col max-h-[90vh] shadow-[0_40px_100px_rgba(0,0,0,0.8)] border-primary/20">
+         <div class="p-8 border-b border-outline-variant/10 flex justify-between items-center bg-gradient-to-r from-surface-container-highest/30 to-transparent sticky top-0 z-10">
+            <div>
+               <h3 class="text-base font-headline font-black text-on-surface uppercase tracking-tighter">Field Soil Genesis</h3>
+               <p class="text-[10px] text-primary/70 font-bold uppercase tracking-[0.2em] mt-1">Deep Substrate Analysis</p>
+            </div>
+            <button (click)="showSoilModal = false" class="text-on-surface-variant hover:text-primary p-2 transition-all hover:rotate-90">
+               <span class="material-symbols-outlined text-[24px]">close</span>
+            </button>
+         </div>
+         <div class="p-8 flex flex-col gap-8 overflow-y-auto custom-scrollbar">
+            <div class="grid grid-cols-2 gap-4">
+               <div class="p-4 rounded-3xl bg-surface-container-low border border-outline-variant/10 flex flex-col gap-1">
+                  <span class="text-[9px] font-black text-primary uppercase tracking-widest">Acidity (pH)</span>
+                  <div class="flex items-center gap-2">
+                     <p class="text-3xl font-headline font-black text-on-surface">{{ newSoilData.ph }}</p>
+                     <span class="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded">IDEAL</span>
+                  </div>
+               </div>
+               <div class="p-4 rounded-3xl bg-surface-container-low border border-outline-variant/10 flex flex-col gap-1">
+                  <span class="text-[9px] font-black text-primary uppercase tracking-widest">Moisture %</span>
+                  <p class="text-3xl font-headline font-black text-on-surface">{{ newSoilData.moisture }}%</p>
+               </div>
+            </div>
+
+            <div class="space-y-4">
+               <div class="flex justify-between items-center">
+                  <label class="text-[10px] font-label font-black text-on-surface-variant/70 uppercase tracking-widest">Nutrient Saturation (NPK)</label>
+                  <span class="text-[8px] font-mono text-primary/40 uppercase">Sens-ID: RX921</span>
+               </div>
+               <div class="grid grid-cols-3 gap-3">
+                  <div class="p-4 rounded-2xl bg-[#1a202c] border border-primary/20 text-center flex flex-col gap-1 relative overflow-hidden group">
+                     <p class="text-[10px] font-black text-primary relative z-10">N</p>
+                     <p class="text-xl font-headline font-black text-on-surface relative z-10">{{ newSoilData.nitrogen }}</p>
+                     <div class="absolute inset-0 bg-primary/5 group-hover:bg-primary/10 transition-colors"></div>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-[#1a202c] border border-emerald-500/20 text-center flex flex-col gap-1 relative overflow-hidden group">
+                     <p class="text-[10px] font-black text-emerald-400 relative z-10">P</p>
+                     <p class="text-xl font-headline font-black text-on-surface relative z-10">{{ newSoilData.phosphorus }}</p>
+                     <div class="absolute inset-0 bg-emerald-400/5 group-hover:bg-emerald-400/10 transition-colors"></div>
+                  </div>
+                  <div class="p-4 rounded-2xl bg-[#1a202c] border border-blue-500/20 text-center flex flex-col gap-1 relative overflow-hidden group">
+                     <p class="text-[10px] font-black text-blue-400 relative z-10">K</p>
+                     <p class="text-xl font-headline font-black text-on-surface relative z-10">{{ newSoilData.potassium }}</p>
+                     <div class="absolute inset-0 bg-blue-400/5 group-hover:bg-blue-400/10 transition-colors"></div>
+                  </div>
+               </div>
+            </div>
+
+            <div class="p-5 rounded-3xl bg-surface-container-low border border-outline-variant/30 relative overflow-hidden group">
+               <div class="flex justify-between items-center relative z-10">
+                  <span class="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Sub-Soil Temp</span>
+                  <span class="text-lg font-headline font-black text-on-surface">{{ newSoilData.temp }}°C</span>
+               </div>
+               <div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden mt-3 relative z-10">
+                  <div class="h-full bg-gradient-to-r from-blue-400 to-primary" [style.width.%]="newSoilData.temp * 3"></div>
+               </div>
+               <div class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-full blur-2xl group-hover:bg-primary/10 transition-all"></div>
+            </div>
+
+            <button (click)="saveSoilReport()" class="w-full py-5 bg-primary text-on-primary font-headline font-black text-xs uppercase tracking-[0.2em] rounded-3xl shadow-[0_15px_40px_rgba(105,246,184,0.3)] hover:scale-[1.03] active:scale-95 transition-all mt-4 flex items-center justify-center gap-3">
+               <span class="material-symbols-outlined text-sm">database</span>
+               Sync Genesis Ledger
+            </button>
+         </div>
+      </div>
+   </div>
+</main>
+</div>
+
+
+

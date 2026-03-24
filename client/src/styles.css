@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body { background-color: #0a0e18; color: #e5e7f6; font-family: 'Inter', sans-serif; overflow: hidden; }
+.glass-panel { backdrop-filter: blur(20px); background: rgba(15, 19, 30, 0.8); }
+.cyber-glow { box-shadow: 0 0 20px rgba(105, 246, 184, 0.15); }
+.map-gradient { background: radial-gradient(circle at center, transparent 0%, #0a0e18 90%); }
