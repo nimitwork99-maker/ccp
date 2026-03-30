@@ -1,0 +1,56 @@
+﻿
+dashboard.component.html:175:          
+                   'bg-rose-500': 
+sig.status === 'critical'
+dashboard.component.html:310:          
+  <!-- Right Sidebar: Alerts & 
+Analytics -->
+dashboard.component.html:375:          
+                                  
+[ngClass]="point === 'Critical' || 
+point === 'Unstable' || point === 
+'Warning' ? 'bg-rose-500/20 
+text-rose-500' : 'bg-primary/10 
+text-primary'">
+dashboard.component.html:382:          
+                                     
+<div class="w-1.5 h-1.5 rounded-full" 
+[ngClass]="point === 'Critical' || 
+point === 'Unstable' || point === 
+'Warning' ? 'bg-rose-500 
+animate-pulse' : 
+'bg-emerald-400'"></div>
+dashboard.component.html:547:      
+<!-- Right Sidebar: Alerts & Analytics 
+-->
+dashboard.component.html:972:          
+     <h3 class="font-headline 
+font-bold text-on-surface 
+text-lg">Critical Level Alerts</h3>
+dashboard.component.html:976:          
+     <!-- Toxic Lime Alert -->
+dashboard.component.html:1270:         
+                  
+[ngClass]="session.status === 
+'WARNING' ? 'bg-amber-500 
+animate-pulse' : session.status === 
+'CRITICAL' ? 'bg-red-500 animate-ping' 
+: 'bg-primary'"></span>
+dashboard.component.html:1298:         
+                        
+[ngClass]="msg.tag === 'CRITICAL' ? 
+'text-red-400 border-red-500/30 
+bg-red-500/10' : msg.tag === 'ALERT' ? 
+'text-amber-400 border-amber-500/30 
+bg-amber-500/10' : msg.tag === 
+'ACTION' ? 'text-blue-400 
+border-blue-500/30 bg-blue-500/10' : 
+'text-emerald-400 
+border-emerald-500/30 
+bg-emerald-500/10'">
+dashboard.component.html:1603:         
+         Capture critical deployment 
+meta-data directly for AI-powered 
+compliance analysis.</p>
+
+

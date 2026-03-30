@@ -1,0 +1,120 @@
+﻿                     </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-8 relative z-10">
+                     <div *ngFor="let metric of getVisibleMetrics()" class="flex flex-col gap-1">
+                        <span class="text-[9px] font-black text-primary/60 uppercase tracking-widest">{{ metric.label
+                           }}</span>
+                        <div class="flex items-baseline gap-1">
+                           <h3 class="text-3xl font-headline font-black text-on-surface tracking-tighter">{{
+                              metric.value }}</h3>
+                           <span class="text-[10px] text-on-surface-variant font-bold">{{ metric.unit }}</span>
+                        </div>
+                        <div class="w-full h-1 bg-white/5 rounded-full mt-2 overflow-hidden">
+                           <div class="h-full bg-primary" [style.width.%]="(metric.baseValue / 2000) * 100"></div>
+                        </div>
+                     </div>
+                  </div>
+
+                  <div class="mt-8 pt-6 border-t border-white/5 relative z-10">
+                     <div
+                        class="flex justify-between items-center text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">
+                        <span>Fleet Sync Nominal</span>
+                        <span class="text-primary font-black">98.2%</span>
+                     </div>
+                     <div class="w-full bg-white/5 h-1.5 rounded-full mt-3 overflow-hidden">
+                        <div class="bg-primary h-full w-[98%] shadow-[0_0_10px_rgba(105,246,184,0.5)]"></div>
+                     </div>
+                  </div>
+               </div>
+            </div>
+
+            <!-- Right Sidebar: Alerts & Analytics (MISSION CONTROL RESTORED) -->
+            <div class="absolute top-24 right-8 bottom-8 w-80 pointer-events-auto animate-[fadeIn_0.5s_ease-out]">
+               <div class="h-full flex flex-col gap-4">
+
+                  <!-- Strategic Health Matrix Card -->
+                  <div
+                     class="p-8 bg-[#0f131e]/90 backdrop-blur-2xl rounded-[3rem] border border-white/5 shadow-[0_40px_100px_rgba(0,0,0,0.8)] flex flex-col flex-1 overflow-hidden relative group">
+                     <div
+                        class="absolute -top-20 -right-20 w-60 h-60 bg-primary/10 rounded-full blur-[80px] group-hover:bg-primary/20 transition-all duration-1000">
+                     </div>
+
+                     <div class="flex justify-between items-center mb-8 relative z-10">
+                        <h3 class="text-xs font-headline font-black text-on-surface uppercase tracking-[0.3em]">
+                           Strategic Matrix</h3>
+                        <div class="flex gap-1">
+                           <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                           <span class="w-1.5 h-1.5 rounded-full bg-primary/30"></span>
+                        </div>
+                     </div>
+
+                     <!-- Professional Chart Simulation -->
+                     <div class="flex flex-col gap-8 flex-1 overflow-y-auto custom-scrollbar pr-2 relative z-10">
+                        <div *ngFor="let field of myFields.slice(0,3)" class="flex flex-col gap-4">
+                           <div class="flex justify-between items-end">
+                              <div>
+                                 <p class="text-[10px] font-black text-primary uppercase tracking-widest">{{ field.name
+                                    }}</p>
+                                 <p class="text-[9px] text-on-surface-variant font-bold mt-0.5">{{ field.crop }} ΓÇó Yield
+                                    Opt.</p>
+                              </div>
+                              <span class="text-xs font-mono font-black text-on-surface">{{ field.ndvi }}</span>
+                           </div>
+                           <div class="flex gap-1.5 h-16 items-end group/bar">
+                              <div *ngFor="let h of [35, 55, 42, 75, 64, 88, 72]"
+                                 class="flex-1 bg-white/5 rounded-t-lg transition-all duration-500 hover:bg-primary hover:shadow-[0_0_20px_rgba(105,246,184,0.4)] cursor-help"
+                                 [style.height.%]="h"></div>
+                           </div>
+                        </div>
+
+                        <!-- Fleet Dynamics -->
+                        <div
+                           class="mt-4 p-5 rounded-[2rem] bg-gradient-to-br from-white/5 to-transparent border border-white/5">
+                           <p class="text-[9px] font-black text-on-surface-variant uppercase tracking-widest mb-4">Fleet
+                              Network Payload</p>
+                           <div class="flex items-center gap-5">
+                              <div class="relative w-16 h-16">
+                                 <svg class="w-full h-full -rotate-90">
+                                    <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,0.03)"
+                                       stroke-width="6" />
+                                    <circle cx="32" cy="32" r="28" fill="none" stroke="url(#emeraldGradient)"
+                                       stroke-width="6" stroke-dasharray="176" stroke-dashoffset="40"
+                                       stroke-linecap="round" />
+                                    <defs>
+                                       <linearGradient id="emeraldGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                          <stop offset="0%" stop-color="#10b981" />
+                                          <stop offset="100%" stop-color="#69f6b8" />
+                                       </linearGradient>
+                                    </defs>
+                                 </svg>
+                                 <span
+                                    class="absolute inset-0 flex items-center justify-center text-xs font-black text-primary">82%</span>
+                              </div>
+                              <div class="flex flex-col gap-1">
+                                 <p class="text-[11px] font-bold text-on-surface">Uplink: NOMINAL</p>
+                                 <p class="text-[9px] text-on-surface-variant leading-relaxed">Multi-point mesh
+                                    verified. Latency < 12ms.</p>
+                              </div>
+                           </div>
+                        </div>
+                     </div>
+                  </div>
+
+
+                  <!-- Critical Alerts Panel -->
+                  <div class="p-6 bg-[#0f131e]/80 backdrop-blur-xl rounded-[2.5rem] border border-white/5 shadow-2xl">
+                     <h3 class="text-[9px] font-black text-on-surface-variant uppercase tracking-[0.3em] mb-4">Tactical
+                        Alerts (3)</h3>
+                     <div class="flex flex-col gap-3">
+                        <div class="flex items-start gap-4 p-3 bg-red-500/10 border border-red-500/20 rounded-xl">
+                           <span class="material-symbols-outlined text-red-400 text-sm mt-0.5">warning</span>
+                           <div>
+                              <p class="text-[10px] font-black text-red-400 leading-none">Sector 3 Erosion Risk</p>
+                              <p class="text-[9px] text-red-400/60 mt-1">NDVI anomaly detected NW.</p>
+                           </div>
+                        </div>
+                        <div class="flex items-start gap-4 p-3 bg-primary/10 border border-primary/20 rounded-xl">
+                           <span class="material-symbols-outlined text-primary text-sm mt-0.5">water_drop</span>
+                           <div>
+                              <p class="text-[10px] font-black text-primary leading-none">Irrigation Scheduled</p>

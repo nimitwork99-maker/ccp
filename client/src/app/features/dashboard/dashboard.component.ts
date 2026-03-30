@@ -28,11 +28,143 @@ export class DashboardComponent implements OnInit, OnDestroy {
   ];
 
   // IoT Devices for Mission Control Hotspots
+  selectedDeviceId: string | null = 'NODE_042';
+  selectedHistoryId: string = 'Uplink';
+  isVaultExpanded: boolean = false;
   iotDevices = [
-    { id: 'NODE_042', status: 'Active', x: 25, y: 30, type: 'Soil Moisture', value: 42.1, unit: '%', icon: 'water_drop', color: 'primary' },
-    { id: 'NODE_089', status: 'Alert', x: 45, y: 55, type: 'pH Level', value: 4.2, unit: 'pH', icon: 'science', color: 'tertiary' },
-    { id: 'NODE_112', status: 'Stable', x: 60, y: 42, type: 'Nitrogen', value: 88, unit: 'mg/kg', icon: 'eco', color: 'primary' }
+    { 
+      id: 'NODE_042', status: 'Active', x: 25, y: 30, type: 'Soil Moisture', value: 42.1, unit: '%', icon: 'water_drop', color: 'primary',
+
+      signals: [
+        { id: 'Uplink', label: 'Uplink', status: 'optimal' },
+        { id: 'Power', label: 'Power', status: 'optimal' },
+        { id: 'Probe', label: 'Probe', status: 'optimal' }
+      ],
+      metrics: [
+        { id: 'Temp', label: 'Temp', value: '12.5', unit: '°C', baseValue: 12.5 },
+        { id: 'Humidity', label: 'Humidity', value: '42.2', unit: '%', baseValue: 42.2 },
+        { id: 'EC', label: 'EC', value: '1378', unit: 'µs/cm', baseValue: 1378 },
+        { id: 'pH', label: 'pH', value: '7.9', unit: 'pH', baseValue: 7.9 },
+        { id: 'Salinity', label: 'Salinity', value: '0.4', unit: 'ms/cm', baseValue: 0.4 },
+        { id: 'CO2', label: 'CO2', value: '422', unit: 'ppm', baseValue: 422 },
+        { id: 'Nitrate', label: 'Nitrate', value: '13.4', unit: 'mg/L', baseValue: 13.4 },
+        { id: 'Phosphate', label: 'Phosphate', value: '2.4', unit: 'mg/L', baseValue: 2.4 },
+        { id: 'Soil Moisture', label: 'Soil Moisture', value: '42.1', unit: '%', baseValue: 42.1 },
+        { id: 'Lux', label: 'Lux', value: '12400', unit: 'lx', baseValue: 12400 },
+        { id: 'Potassium', label: 'Potassium', value: '168', unit: 'mg/L', baseValue: 168 },
+        { id: 'Calcium', label: 'Calcium', value: '45', unit: 'mg/L', baseValue: 45 }
+      ],
+      historyMap: {
+        'Uplink': ['Optimal', 'Optimal', 'Optimal', 'Optimal', 'Unstable', 'Stable', 'Optimal'],
+        'Power': ['98%', '95%', '92%', '88%', '85%', '82%', '80%'],
+        'Probe': ['Stable', 'Stable', 'Stable', 'Stable', 'Warning', 'Stable', 'Stable'],
+        'Temp': ['19.2', '19.5', '19.8', '20.1', '20.4', '20.2', '19.8'],
+        'Humidity': ['41.5', '41.8', '42.0', '42.2', '42.5', '42.1', '41.8'],
+        'EC': ['1340', '1355', '1368', '1378', '1390', '1388', '1378'],
+        'pH': ['7.1', '7.2', '7.1', '7.0', '6.9', '6.8', '7.0'],
+        'Salinity': ['0.4', '0.4', '0.4', '0.5', '0.5', '0.4', '0.4'],
+        'CO2': ['418', '420', '422', '425', '430', '428', '422'],
+        'Nitrate': ['12.8', '13.1', '13.4', '13.8', '14.2', '14.0', '13.4'],
+        'Phosphate': ['2.1', '2.2', '2.4', '2.6', '2.8', '2.6', '2.4'],
+        'Soil Moisture': ['40.2', '41.5', '42.1', '43.2', '44.1', '43.5', '42.1'],
+        'Lux': ['11800', '12100', '12400', '12800', '13200', '12800', '12400'],
+        'Potassium': ['162', '165', '168', '172', '175', '171', '168'],
+        'Calcium': ['42', '44', '45', '48', '51', '49', '45']
+      }
+    },
+    { 
+      id: 'NODE_089', status: 'Alert', x: 45, y: 55, type: 'pH Level', value: 4.2, unit: 'pH', icon: 'science', color: 'tertiary',
+      signals: [
+        { id: 'Uplink', label: 'Uplink', status: 'warning' },
+        { id: 'Power', label: 'Power', status: 'optimal' },
+        { id: 'Probe', label: 'Probe', status: 'critical' }
+      ],
+      metrics: [
+        { id: 'Temp', label: 'Temp', value: '14.2', unit: '°C', baseValue: 14.2 },
+        { id: 'Humidity', label: 'Humidity', value: '38.5', unit: '%', baseValue: 38.5 },
+        { id: 'EC', label: 'EC', value: '1420', unit: 'µs/cm', baseValue: 1420 },
+        { id: 'pH', label: 'pH', value: '4.2', unit: 'pH', baseValue: 4.2 },
+        { id: 'Salinity', label: 'Salinity', value: '0.8', unit: 'ms/cm', baseValue: 0.8 },
+        { id: 'CO2', label: 'CO2', value: '485', unit: 'ppm', baseValue: 485 },
+        { id: 'Nitrate', label: 'Nitrate', value: '22.0', unit: 'mg/L', baseValue: 22.0 },
+        { id: 'Phosphate', label: 'Phosphate', value: '4.1', unit: 'mg/L', baseValue: 4.1 },
+        { id: 'Soil Moisture', label: 'Soil Moisture', value: '38.2', unit: '%', baseValue: 38.2 },
+        { id: 'Lux', label: 'Lux', value: '11500', unit: 'lx', baseValue: 11500 },
+        { id: 'Potassium', label: 'Potassium', value: '142', unit: 'mg/L', baseValue: 142 },
+        { id: 'Calcium', label: 'Calcium', value: '38', unit: 'mg/L', baseValue: 38 }
+      ],
+      historyMap: {
+        'Uplink': ['Warning', 'Warning', 'Optimal', 'Warning', 'Warning', 'Warning', 'Warning'],
+        'Power': ['92%', '89%', '87%', '85%', '82%', '80%', '78%'],
+        'Probe': ['Stable', 'Unstable', 'Critical', 'Critical', 'Critical', 'Critical', 'Critical'],
+        'Temp': ['13.8', '14.1', '14.2', '14.0', '14.2', '14.1', '14.2'],
+        'Humidity': ['37.5', '38.0', '38.2', '38.4', '38.5', '38.4', '38.5'],
+        'EC': ['1400', '1410', '1415', '1418', '1420', '1422', '1420'],
+        'pH': ['4.8', '4.6', '4.5', '4.4', '4.3', '4.2', '4.2'],
+        'Salinity': ['0.6', '0.7', '0.7', '0.8', '0.8', '0.9', '0.8'],
+        'CO2': ['450', '460', '470', '480', '485', '490', '485'],
+        'Nitrate': ['18.5', '19.2', '20.1', '21.4', '22.0', '22.5', '22.0'],
+        'Phosphate': ['3.4', '3.6', '3.8', '4.0', '4.1', '4.2', '4.1'],
+        'Soil Moisture': ['36.2', '37.5', '38.2', '38.8', '39.2', '39.0', '38.2'],
+        'Lux': ['10200', '10800', '11500', '11800', '12000', '11800', '11500'],
+        'Potassium': ['138', '140', '142', '145', '148', '146', '142'],
+        'Calcium': ['35', '37', '38', '40', '42', '41', '38']
+      }
+    },
+    { 
+      id: 'NODE_112', status: 'Stable', x: 60, y: 42, type: 'Nitrogen', value: 88, unit: 'mg/kg', icon: 'eco', color: 'primary',
+      signals: [
+        { id: 'Uplink', label: 'Uplink', status: 'optimal' },
+        { id: 'Power', label: 'Power', status: 'warning' },
+        { id: 'Probe', label: 'Probe', status: 'optimal' }
+      ],
+      metrics: [
+        { id: 'Temp', label: 'Temp', value: '11.8', unit: '°C', baseValue: 11.8 },
+        { id: 'Humidity', label: 'Humidity', value: '45.1', unit: '%', baseValue: 45.1 },
+        { id: 'EC', label: 'EC', value: '1355', unit: 'µs/cm', baseValue: 1355 },
+        { id: 'pH', label: 'pH', value: '7.2', unit: 'pH', baseValue: 7.2 },
+        { id: 'Salinity', label: 'Salinity', value: '0.3', unit: 'ms/cm', baseValue: 0.3 },
+        { id: 'CO2', label: 'CO2', value: '412', unit: 'ppm', baseValue: 412 },
+        { id: 'Nitrate', label: 'Nitrate', value: '11.0', unit: 'mg/L', baseValue: 11.0 },
+        { id: 'Phosphate', label: 'Phosphate', value: '2.1', unit: 'mg/L', baseValue: 2.1 },
+        { id: 'Soil Moisture', label: 'Soil Moisture', value: '44.8', unit: '%', baseValue: 44.8 },
+        { id: 'Lux', label: 'Lux', value: '10800', unit: 'lx', baseValue: 10800 },
+        { id: 'Potassium', label: 'Potassium', value: '135', unit: 'mg/L', baseValue: 135 },
+        { id: 'Calcium', label: 'Calcium', value: '32', unit: 'mg/L', baseValue: 32 }
+      ],
+      historyMap: {
+        'Uplink': ['Optimal', 'Optimal', 'Optimal', 'Optimal', 'Optimal', 'Optimal', 'Optimal'],
+        'Power': ['72%', '65%', '58%', '45%', '38%', '22%', '14%'],
+        'Probe': ['Stable', 'Stable', 'Stable', 'Stable', 'Stable', 'Stable', 'Stable'],
+        'Temp': ['11.2', '11.5', '11.7', '11.8', '11.8', '11.9', '11.8'],
+        'Humidity': ['44.5', '44.8', '45.0', '45.2', '45.1', '45.2', '45.1'],
+        'EC': ['1340', '1350', '1355', '1358', '1360', '1362', '1360'],
+        'pH': ['7.1', '7.2', '7.2', '7.2', '7.3', '7.4', '7.2'],
+        'Salinity': ['0.3', '0.3', '0.3', '0.3', '0.3', '0.4', '0.3'],
+        'CO2': ['395', '400', '405', '410', '412', '415', '412'],
+        'Nitrate': ['9.8', '10.2', '10.5', '10.8', '11.0', '11.2', '11.0'],
+        'Phosphate': ['1.8', '1.9', '2.0', '2.1', '2.1', '2.2', '2.1'],
+        'Soil Moisture': ['43.2', '44.1', '44.8', '45.2', '45.5', '45.1', '44.8'],
+        'Lux': ['10200', '10500', '10800', '11200', '11500', '11200', '10800'],
+        'Potassium': ['132', '134', '135', '138', '140', '138', '135'],
+        'Calcium': ['30', '31', '32', '34', '35', '34', '32']
+      }
+    }
   ];
+
+  weatherData = {
+    temp: '18.4',
+    condition: 'PARTLY CLOUDY',
+    wind: '12km/h SE',
+    precip: '2%',
+    pressure: '1014hPa',
+    forecast: [
+      { day: 'MON', temp: '22°', icon: 'wb_sunny' },
+      { day: 'TUE', temp: '19°', icon: 'cloud' },
+      { day: 'WED', temp: '17°', icon: 'water_drop' },
+      { day: 'THU', temp: '21°', icon: 'wb_sunny' }
+    ]
+  };
 
   activeTab = 'mission-control';
 
@@ -55,14 +187,50 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
 
   currentMetricPage = 0;
+  maxMetricPages: number = 2; // 0, 1, 2 = 3 pages of 4 metrics
+  zoomValue: number = 1;
+  rotationValue: number = 0;
+  private autoCycleRef: any;
 
   getVisibleMetrics() {
-    const start = this.currentMetricPage * 2;
-    return this.cropMetrics.slice(start, start + 2);
+    const device = this.getSelectedDevice();
+    const metrics = device?.metrics || [];
+    const start = this.currentMetricPage * 4;
+    return metrics.slice(start, start + 4);
+  }
+
+  startAutoCycle() {
+     if (this.autoCycleRef) clearInterval(this.autoCycleRef);
+     this.autoCycleRef = setInterval(() => {
+        this.currentMetricPage = (this.currentMetricPage + 1) % (this.maxMetricPages + 1);
+     }, 4000); 
+  }
+
+
+  getSelectedDevice(): any {
+    return this.iotDevices.find(d => d.id === this.selectedDeviceId) || this.iotDevices[0];
+  }
+
+  selectDevice(id: string) {
+    this.selectedDeviceId = id;
+  }
+
+  selectHistorySubject(id: string) {
+    this.selectedHistoryId = id;
+  }
+
+  getSelectedHistory() {
+    const device = this.getSelectedDevice();
+    return (device.historyMap as any)[this.selectedHistoryId] || [];
+  }
+
+  getAllHistorySubjects() {
+    const device = this.getSelectedDevice();
+    return [...device.signals, ...device.metrics];
   }
 
   nextMetricPage() {
-    if (this.currentMetricPage < 3) this.currentMetricPage++;
+    if (this.currentMetricPage < this.maxMetricPages) this.currentMetricPage++;
   }
 
   prevMetricPage() {
@@ -517,9 +685,8 @@ export class DashboardComponent implements OnInit, OnDestroy {
   }
   
   ngOnDestroy() {
-    if (this.timerRef) {
-      clearInterval(this.timerRef);
-    }
+    if (this.timerRef) clearInterval(this.timerRef);
+    if (this.autoCycleRef) clearInterval(this.autoCycleRef);
   }
   
   private updateCurrentTime() {
@@ -561,6 +728,24 @@ export class DashboardComponent implements OnInit, OnDestroy {
         const fluctuation = (Math.random() - 0.5) * (device.value > 10 ? 1 : 0.1);
         device.value = parseFloat((device.value + fluctuation).toFixed(1));
         
+        // Randomly update history points to simulate the "every 30 mins" cycle
+        if (Math.random() > 0.95) {
+           // For soil moisture baseline simulation (mocked to Temp for now if relevant)
+           const moistureHistory = device.historyMap['Temp']; // example
+           if (moistureHistory) {
+              moistureHistory.shift();
+              moistureHistory.push(device.value.toString());
+           }
+           
+           // Randomly update hardware signal states
+           device.signals.forEach(sig => {
+              const rand = Math.random();
+              if (rand > 0.8) sig.status = 'warning';
+              else if (rand > 0.95) sig.status = 'critical';
+              else sig.status = 'optimal';
+           });
+        }
+
         // Randomly change status based on value (example logic)
         if (device.type === 'Soil Moisture') {
           device.status = device.value < 35 ? 'Critical' : device.value < 45 ? 'Active' : 'Optimal';

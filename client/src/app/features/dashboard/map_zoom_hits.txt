@@ -1,0 +1,33 @@
+﻿
+dashboard.component.html:130:         
+<div *ngIf="activeTab === 'field-map' 
+|| activeTab === 'mission-control'" 
+class="absolute inset-0 
+transition-transform duration-700 
+ease-out" [style.transform]="'scale(' 
++ zoomValue + ') rotate(' + 
+rotationValue + 'deg)'">
+dashboard.component.html:148:          
+  class="absolute inset-0 
+pointer-events-none z-10 
+transition-all duration-700 
+animate-[fadeIn_0.5s_ease-out]" 
+[style.transform]="'scale(' + 
+zoomValue + ') rotate(' + 
+rotationValue + 'deg)'">
+dashboard.component.html:455:          
+     <span 
+class="material-symbols-outlined 
+text-primary text-sm">zoom_in</span>
+dashboard.component.html:456:          
+     <input type="range" min="0.5" 
+max="2" step="0.1" 
+[(ngModel)]="zoomValue" class="w-24 
+accent-primary cursor-pointer" />
+dashboard.component.html:457:          
+     <span class="text-[9px] 
+font-black text-on-surface-variant 
+uppercase tracking-widest">Zoom ({{ 
+zoomValue }}x)</span>
+
+

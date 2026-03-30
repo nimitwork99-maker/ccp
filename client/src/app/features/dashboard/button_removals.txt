@@ -1,0 +1,1210 @@
+﻿
+-<a (click)="setActiveTab('mission-cont
+rol', $event)" [ngClass]="activeTab 
+=== 'mission-control' ? 
+'bg-emerald-500/10 text-emerald-400 
+border-emerald-400' : 
+'text-[#e5e7f6]/50 
+hover:text-emerald-300 
+hover:bg-[#1a1f2d] 
+border-transparent'" class="rounded-lg 
+border-l-4 px-4 py-3 flex items-center 
+gap-3 font-label uppercase 
+tracking-widest text-xs transition-all 
+duration-300 hover:translate-x-1 
+cursor-pointer" href="#">
+-<a (click)="setActiveTab('field-map', 
+$event)" [ngClass]="activeTab === 
+'field-map' ? 'bg-emerald-500/10 
+text-emerald-400 border-emerald-400' : 
+'text-[#e5e7f6]/50 
+hover:text-emerald-300 
+hover:bg-[#1a1f2d] 
+border-transparent'" class="rounded-lg 
+border-l-4 px-4 py-3 flex items-center 
+gap-3 font-label uppercase 
+tracking-widest text-xs transition-all 
+duration-300 hover:translate-x-1 
+cursor-pointer" href="#">
+-<a (click)="setActiveTab('season-plann
+ing', $event)" [ngClass]="activeTab 
+=== 'season-planning' ? 
+'bg-emerald-500/10 text-emerald-400 
+border-emerald-400' : 
+'text-[#e5e7f6]/50 
+hover:text-emerald-300 
+hover:bg-[#1a1f2d] 
+border-transparent'" class="rounded-lg 
+border-l-4 px-4 py-3 flex items-center 
+gap-3 font-label uppercase 
+tracking-widest text-xs transition-all 
+duration-300 hover:translate-x-1 
+cursor-pointer" href="#">
+-<a (click)="setActiveTab('scheduling-h
+ub', $event)" [ngClass]="activeTab === 
+'scheduling-hub' ? 'bg-emerald-500/10 
+text-emerald-400 border-emerald-400' : 
+'text-[#e5e7f6]/50 
+hover:text-emerald-300 
+hover:bg-[#1a1f2d] 
+border-transparent'" class="rounded-lg 
+border-l-4 px-4 py-3 flex items-center 
+gap-3 font-label uppercase 
+tracking-widest text-xs transition-all 
+duration-300 hover:translate-x-1 
+cursor-pointer" href="#">
+-  <a (click)="isMonitoringExpanded = 
+!isMonitoringExpanded; 
+setActiveTab('monitoring', $event)" 
+-    <a (click)="openGrowthModal(); 
+$event.stopPropagation()" class="ml-10 
+py-2 text-[10px] 
+text-on-surface-variant/70 
+hover:text-primary uppercase font-bold 
+tracking-widest transition-all 
+cursor-pointer">Growth Audit</a>
+-    <a (click)="openPestModal(); 
+$event.stopPropagation()" class="ml-10 
+py-2 text-[10px] 
+text-on-surface-variant/70 
+hover:text-primary uppercase font-bold 
+tracking-widest transition-all 
+cursor-pointer">Pest Control</a>
+-    <a (click)="openSoilModal(); 
+$event.stopPropagation()" class="ml-10 
+py-2 text-[10px] 
+text-on-surface-variant/70 
+hover:text-primary uppercase font-bold 
+tracking-widest transition-all 
+cursor-pointer">Soil Scan</a>
+-<a (click)="setActiveTab('actions', 
+$event)" [ngClass]="activeTab === 
+'actions' ? 'bg-emerald-500/10 
+text-emerald-400 border-emerald-400' : 
+'text-[#e5e7f6]/50 
+hover:text-emerald-300 
+hover:bg-[#1a1f2d] 
+border-transparent'" class="rounded-lg 
+border-l-4 px-4 py-3 flex items-center 
+gap-3 font-label uppercase 
+tracking-widest text-xs transition-all 
+duration-300 hover:translate-x-1 
+cursor-pointer" href="#">
+-<button class="w-full py-2 bg-primary 
+text-on-primary rounded-full text-xs 
+font-bold font-headline transition-all 
+hover:scale-105">Upgrade to 
+Gen3</button>
+-    <button class="px-4 py-1.5 border 
+border-primary/30 text-primary 
+font-headline font-semibold text-xs 
+rounded-full hover:bg-primary/10 
+transition-all mr-1">Live Feed 
+Status</button>
+-    <button class="px-4 py-1.5 
+bg-primary text-on-primary 
+font-headline font-semibold text-xs 
+rounded-full hover:shadow-[0_0_15px_rgb
+a(105,246,184,0.4)] transition-all 
+mr-1">Deploy Gen3</button>
+-               
+(click)="selectField(field.id); 
+$event.stopPropagation()">
+-          <button 
+(click)="prevMetricPage()" class="w-8 
+h-8 flex items-center justify-center 
+bg-white/5 hover:bg-primary/20 
+rounded-full transition-all 
+text-on-surface-variant 
+hover:text-primary 
+disabled:opacity-20" 
+[disabled]="currentMetricPage === 0">
+-          </button>
+-          <button 
+(click)="nextMetricPage()" class="w-8 
+h-8 flex items-center justify-center 
+bg-white/5 hover:bg-primary/20 
+rounded-full transition-all 
+text-on-surface-variant 
+hover:text-primary 
+disabled:opacity-20" 
+[disabled]="currentMetricPage === 3">
+-          </button>
++            <a (click)="setActiveTab('
+mission-control', $event)"
++            <a 
+(click)="setActiveTab('field-map', 
+$event)"
++            <a (click)="setActiveTab('
+season-planning', $event)"
++            <a (click)="setActiveTab('
+scheduling-hub', $event)"
++               <a 
+(click)="isMonitoringExpanded = 
+!isMonitoringExpanded; 
+setActiveTab('monitoring', $event)"
++                  <a 
+(click)="openGrowthModal(); 
+$event.stopPropagation()"
++                  <a 
+(click)="openPestModal(); 
+$event.stopPropagation()"
++                  <a 
+(click)="openSoilModal(); 
+$event.stopPropagation()"
++            <a 
+(click)="setActiveTab('actions', 
+$event)"
++               <button
++                  to Gen3</button>
++               <button
++                  Feed Status</button>
++               <button
++                  Gen3</button>
+-           <button *ngFor="let field 
+of myFields"
+-                   
+(click)="selectField(field.id)"
+-           </button>
+-           <button 
+(click)="addNewField()"
+-           </button>
+-                 
+(click)="toggleSeasonTask(task.id)"
+-                     <div 
+(click)="toggleSeasonTask(task.id)" 
++                     
+(click)="selectField(field.id); 
+$event.stopPropagation()">
++                        <button 
+(click)="prevMetricPage()"
++                        </button>
++                        <button 
+(click)="nextMetricPage()"
++                        </button>
+-                        <span 
+class="material-symbols-outlined 
+text-[14px]">touch_app</span> Click a 
+task to mark completed
+-                  <button 
+(click)="newTodoLabel=taskInput.value; 
+addTodoTask(); taskInput.value=''" 
+-                  </button>
+-                                 {{ 
+task.completed ? 'check' : 
+'radio_button_unchecked' }}
+-                     <button 
+(click)="deleteTodoTask(task.id); 
+$event.preventDefault(); 
+$event.stopPropagation()" 
+-                     </button>
+-                  <button 
+class="flex-1 py-3 border 
+border-outline-variant/40 
+text-on-surface-variant 
+hover:text-primary 
+hover:border-primary/60 
+hover:bg-primary/5 rounded-xl 
+font-headline font-bold text-[10px] 
+uppercase tracking-widest 
+transition-all flex justify-center 
+items-center gap-1.5 shadow-sm">
++                  <button *ngFor="let 
+field of myFields" 
+(click)="selectField(field.id)"
+                   </button>
+-                  <button 
+class="flex-1 py-3 bg-primary 
+text-on-primary border border-primary 
+hover:scale-[1.02] rounded-xl 
+font-headline font-bold text-[10px] 
+uppercase tracking-widest 
+transition-all flex justify-center 
+items-center gap-1.5 shadow-[0_0_20px_r
+gba(105,246,184,0.3)]">
++                  <button 
+(click)="addNewField()"
+                   </button>
+-            <button *ngFor="let field 
+of myFields.slice(0,3)" 
+-                    
+(click)="selectedFieldForScheduling = 
+field.name"
+-            </button>
+-                       
+(click)="schedulingStrategy = 
+strategy.id"
++                  <div *ngFor="let 
+task of seasonPlanningTasks" 
+(click)="toggleSeasonTask(task.id)"
++                           <div 
+(click)="toggleSeasonTask(task.id)"
++                              <span 
+class="material-symbols-outlined 
+text-[14px]">touch_app</span> Click a 
+task to mark
+-                  <button 
+(click)="syncStrategy()" class="w-full 
+py-3 bg-primary text-on-primary 
+rounded-xl text-xs font-black 
+uppercase tracking-widest hover:shadow-
+[0_0_20px_rgba(105,246,184,0.4)] 
+transition-all 
+active:scale-95">Synchronize 
+Strategy</button>
++                        <button 
+(click)="newTodoLabel=taskInput.value; 
+addTodoTask(); taskInput.value=''"
++                        </button>
++                                      
+ {{ task.completed ? 'check' : 
+'radio_button_unchecked' }}
++                           <button 
+(click)="deleteTodoTask(task.id); 
+$event.preventDefault(); 
+$event.stopPropagation()"
++                           </button>
++                        <button
++                        </button>
++                        <button
++                        </button>
+-                     <button 
+class="p-2 
+hover:bg-surface-container-highest 
+rounded-lg transition-colors border 
+border-transparent 
+hover:border-outline-variant">
+-                     </button>
+-                     <button 
+class="p-2 
+hover:bg-surface-container-highest 
+rounded-lg transition-colors border 
+border-transparent 
+hover:border-outline-variant">
+-                     </button>
++                  <button *ngFor="let 
+field of myFields.slice(0,3)" 
+(click)="selectedFieldForScheduling = 
+field.name"
++                  </button>
+-                       
+(click)="selectActivity(activity.id)"
++                        <div 
+*ngFor="let strategy of strategies" 
+(click)="schedulingStrategy = 
+strategy.id"
++                        <button 
+(click)="syncStrategy()"
++                           
+Strategy</button>
+-                           <button (cl
+ick)="incrementProgress(activity.id, 
+$event)" title="Increment Progress 
+(+5%)" 
+class="bg-surface-container-lowest p-2 
+rounded-lg border 
+border-outline-variant/30 
+hover:bg-primary/20 
+hover:border-primary/50 transition-all 
+group-hover:shadow-glow 
+active:scale-90">
+-                           </button>
+-                     <button 
+class="text-[10px] 
+text-on-surface-variant 
+hover:text-primary underline">Download 
+CSV Report</button>
++                           <button
++                           </button>
++                           <button
++                           </button>
++                        <div 
+*ngFor="let activity of 
+operationalActivities" 
+(click)="selectActivity(activity.id)"
++                                 
+<button (click)="incrementProgress(acti
+vity.id, $event)"
++                                 
+</button>
+-                     <button 
+(click)="openManualLog()" 
+class="border-2 border-dashed 
+border-outline-variant/30 rounded-xl 
+p-4 flex flex-col items-center 
+justify-center gap-2 
+text-on-surface-variant 
+hover:border-primary/50 
+hover:text-primary transition-all 
+group/new 
+bg-surface-container-highest/10">
+-                     </button>
++                           <button 
+class="text-[10px] 
+text-on-surface-variant 
+hover:text-primary underline">Download 
+CSV
++                              
+Report</button>
++                           <button 
+(click)="openManualLog()"
++                           </button>
+-  <!-- Floating Action Button for 
+Photo/Query Capture -->
+-  <button (click)="openPhotoQuery()" 
+class="fixed bottom-10 right-10 
+z-[100] bg-gradient-to-br 
+from-emerald-500 to-teal-600 
+text-white rounded-full p-4 shadow-[0_1
+0px_25px_-5px_rgba(52,211,153,0.6)] 
+hover:scale-110 hover:shadow-[0_15px_35
+px_-5px_rgba(52,211,153,0.8)] 
+transition-all duration-300 group flex 
+items-center justify-center">
+-  </button>
+-        <button 
+(click)="closePhotoQuery()" 
+class="text-on-surface-variant 
+hover:text-on-surface 
+transition-colors">
+-        </button>
+-        <button type="submit" 
+class="w-full mt-2 bg-primary 
+text-on-primary font-headline 
+font-bold py-3 px-4 rounded-xl shadow-[
+0_0_15px_rgba(105,246,184,0.3)] 
+hover:scale-105 transition-all">Submit 
+Log</button>
+-        <button 
+(click)="closeManualLog()" 
+class="text-on-surface-variant 
+hover:text-on-surface p-1.5 
+transition-colors">
+-        </button>
+-        <button 
+(click)="submitManualLog()" 
+-        </button>
+-           <!-- New Scan Button -->
+-           <button 
+(click)="addNewChatSession()"
+-           </button>
+-                 <button *ngFor="let 
+session of chatSessions"
+-                         
+(click)="selectChatSession(session.id)"
+-                 </button>
+-                       
+(click)="selectChatSession(session.id)"
+-                       
+(click)="selectChatSession(session.id)"
+-                 <button *ngFor="let 
+prompt of quickPrompts" 
+-                         
+(click)="submitAiQuery(prompt.text)"
+-                 </button>
+-                 <button 
+(click)="openPhotoQuery()" 
+-                 </button>
+-                 <!-- Send Button -->
+-                 <button 
+(click)="submitAiQuery()"
+-                 </button>
++      <!-- Floating Action Button for 
+Photo/Query Capture -->
++      <button 
+(click)="openPhotoQuery()"
++      </button>
++               <button 
+(click)="closePhotoQuery()"
++               </button>
++               <button type="submit"
++                  Log</button>
++               <button 
+(click)="closeManualLog()"
++               </button>
++               <button 
+(click)="submitManualLog()"
++               </button>
++               <!-- New Scan Button 
+-->
++               <button 
+(click)="addNewChatSession()"
++               </button>
++                     <button 
+*ngFor="let session of chatSessions" 
+(click)="selectChatSession(session.id)"
++                     </button>
+-                  <button 
+(click)="openGrowthModal()" 
+class="w-full p-4 rounded-xl 
+bg-surface-container-highest border 
+border-outline-variant/10 
+hover:border-primary/40 
+hover:bg-primary/5 transition-all flex 
+items-center gap-4 group">
+-                  </button>
+-                  <button 
+(click)="openPestModal()" 
+class="w-full p-4 rounded-xl 
+bg-surface-container-highest border 
+border-outline-variant/10 
+hover:border-primary/40 
+hover:bg-primary/5 transition-all flex 
+items-center gap-4 group">
+-                  </button>
+-                  <button 
+(click)="openSoilModal()" 
+class="w-full p-4 rounded-xl 
+bg-surface-container-highest border 
+border-outline-variant/10 
+hover:border-primary/40 
+hover:bg-primary/5 transition-all flex 
+items-center gap-4 group">
+-                  </button>
++                     <span 
+*ngFor="let session of chatSessions; 
+let i = index" 
+(click)="selectChatSession(session.id)"
++                     <span 
+*ngFor="let session of chatSessions" 
+(click)="selectChatSession(session.id)"
++                     <button 
+*ngFor="let prompt of quickPrompts" 
+(click)="submitAiQuery(prompt.text)"
++                     </button>
++                     <button 
+(click)="openPhotoQuery()"
++                     </button>
++                     <!-- Send Button 
+-->
++                     <button 
+(click)="submitAiQuery()"
++                     </button>
+-            <button 
+(click)="toggleActionDropdown()" 
+-            </button>
+-            <!-- Transparent backdrop 
+to close dropdown when clicking 
+outside -->
+-            <div 
+*ngIf="showActionDropdown" 
+(click)="showActionDropdown = false" 
+class="fixed inset-0 z-40 
+bg-transparent"></div>
+-                  <button 
+(click)="openActionModal('Fertilizer 
+Application')" class="flex 
+items-center gap-3 p-4 rounded-xl 
+hover:bg-primary/10 text-on-surface 
+transition-colors text-left w-full">
+-                  </button>
+-                  <button (click)="ope
+nActionModal('Pesticide/Fungicide')" 
+class="flex items-center gap-3 p-4 
+rounded-xl hover:bg-primary/10 
+text-on-surface transition-colors 
+text-left w-full">
+-                  </button>
+-                  <button (click)="ope
+nActionModal('Irrigation')" 
+class="flex items-center gap-3 p-4 
+rounded-xl hover:bg-primary/10 
+text-on-surface transition-colors 
+text-left w-full">
+-                  </button>
+-                  <button (click)="ope
+nActionModal('Pruning/Thinning')" 
+class="flex items-center gap-3 p-4 
+rounded-xl hover:bg-primary/10 
+text-on-surface transition-colors 
+text-left w-full">
+-                  </button>
++                     <button 
+(click)="openGrowthModal()"
++                     </button>
++                     <button 
+(click)="openPestModal()"
++                     </button>
++                     <button 
+(click)="openSoilModal()"
++                     </button>
+-                  <button 
+class="text-[9px] font-black 
+text-primary/60 hover:text-primary 
+uppercase tracking-widest 
+transition-colors flex items-center 
+gap-1">
+-                  </button>
+-            <button 
+(click)="closeActionModal()" 
+class="text-on-surface-variant 
+hover:text-on-surface p-1.5 
+transition-colors">
+-            </button>
++               <button 
+(click)="toggleActionDropdown()"
++               </button>
++               <!-- Transparent 
+backdrop to close dropdown when 
+clicking outside -->
++               <div 
+*ngIf="showActionDropdown" 
+(click)="showActionDropdown = false"
++                     <button 
+(click)="openActionModal('Fertilizer 
+Application')"
++                     </button>
++                     <button (click)="
+openActionModal('Pesticide/Fungicide')"
++                     </button>
++                     <button 
+(click)="openActionModal('Irrigation')"
++                     </button>
++                     <button (click)="
+openActionModal('Pruning/Thinning')"
++                     </button>
++                     <button
++                     </button>
++               <button 
+(click)="closeActionModal()"
++               </button>
++                  <button 
+(click)="closeActionModal()" 
+[disabled]="isSyncing"
++                  </button>
++                  <button 
+(click)="submitAction()" 
+[disabled]="isSyncing"
++                  </button>
++               <button 
+(click)="showGrowthModal = false"
++               </button>
++                     <button
++                     </button>
++                     <button
++                     </button>
++                     <button (click)="
+newGrowthData.issues.yellowing = 
+!newGrowthData.issues.yellowing"
++                        class="px-4 
+py-2 rounded-full border text-[10px] 
+font-bold uppercase tracking-tight 
+transition-all">Yellowing</button>
++                     <button 
+(click)="newGrowthData.issues.necrosis 
+= !newGrowthData.issues.necrosis"
++                        class="px-4 
+py-2 rounded-full border text-[10px] 
+font-bold uppercase tracking-tight 
+transition-all">Necrosis</button>
++                     <button 
+(click)="newGrowthData.issues.spotting 
+= !newGrowthData.issues.spotting"
++                        class="px-4 
+py-2 rounded-full border text-[10px] 
+font-bold uppercase tracking-tight 
+transition-all">Spotting</button>
+-               <button 
+(click)="closeActionModal()" 
+[disabled]="isSyncing"
+-               </button>
+-               <button 
+(click)="submitAction()" 
+[disabled]="isSyncing"
++               <button 
+(click)="saveGrowthReport()"
+                </button>
+-            <button 
+(click)="showGrowthModal = false" 
+class="text-on-surface-variant 
+hover:text-on-surface p-1.5 
+transition-colors">
+-            </button>
+-                  <button class="flex 
+flex-col items-center justify-center 
+p-4 border border-primary/20 
+bg-primary/5 rounded-2xl 
+hover:bg-primary/10 transition-all 
+gap-2 group">
+-                  </button>
+-                  <button class="flex 
+flex-col items-center justify-center 
+p-4 border border-outline-variant/20 
+bg-surface-container-low rounded-2xl 
+hover:bg-surface-container-highest 
+transition-all gap-2 group">
+-                  </button>
++               <button 
+(click)="showPestModal = false"
++               </button>
+-                  <button (click)="new
+GrowthData.issues.yellowing = 
+!newGrowthData.issues.yellowing" 
+-                          class="px-4 
+py-2 rounded-full border text-[10px] 
+font-bold uppercase tracking-tight 
+transition-all">Yellowing</button>
+-                  <button 
+(click)="newGrowthData.issues.necrosis 
+= !newGrowthData.issues.necrosis" 
+-                          class="px-4 
+py-2 rounded-full border text-[10px] 
+font-bold uppercase tracking-tight 
+transition-all">Necrosis</button>
+-                  <button 
+(click)="newGrowthData.issues.spotting 
+= !newGrowthData.issues.spotting" 
+-                          class="px-4 
+py-2 rounded-full border text-[10px] 
+font-bold uppercase tracking-tight 
+transition-all">Spotting</button>
+-            <button 
+(click)="saveGrowthReport()" 
+class="w-full py-4 bg-primary 
+text-on-primary font-headline 
+font-black text-xs uppercase 
+tracking-widest rounded-2xl shadow-lg 
+hover:scale-[1.02] active:scale-95 
+transition-all mt-2">
+-            </button>
+-            <button 
+(click)="showPestModal = false" 
+class="text-on-surface-variant 
+hover:text-on-surface p-1.5 
+transition-colors">
+-            </button>
+-               <button 
+(click)="showPestModal = false" 
+class="flex-1 py-4 border 
+border-outline-variant/30 
+text-on-surface-variant font-headline 
+font-black text-[10px] uppercase 
+tracking-widest rounded-2xl 
+hover:bg-surface-container-highest 
+transition-all">Cancel</button>
+-               <button 
+(click)="savePestReport()" 
+class="flex-[2] py-4 bg-primary 
+text-on-primary font-headline 
+font-black text-xs uppercase 
+tracking-widest rounded-2xl shadow-lg 
+hover:scale-[1.02] active:scale-95 
+transition-all">Save Report</button>
++                  <button 
+(click)="showPestModal = false"
++                     class="flex-1 
+py-4 border border-outline-variant/30 
+text-on-surface-variant font-headline 
+font-black text-[10px] uppercase 
+tracking-widest rounded-2xl 
+hover:bg-surface-container-highest 
+transition-all">Cancel</button>
++                  <button 
+(click)="savePestReport()"
++                     Report</button>
++               <button 
+(click)="showSoilModal = false"
++               </button>
+-            <button 
+(click)="showSoilModal = false" 
+class="text-on-surface-variant 
+hover:text-primary p-2 transition-all 
+hover:rotate-90">
+-            </button>
++               <button 
+(click)="saveSoilReport()"
++               </button>
+-            <button 
+(click)="saveSoilReport()" 
+class="w-full py-5 bg-primary 
+text-on-primary font-headline 
+font-black text-xs uppercase 
+tracking-[0.2em] rounded-3xl shadow-[0_
+15px_40px_rgba(105,246,184,0.3)] 
+hover:scale-[1.03] active:scale-95 
+transition-all mt-4 flex items-center 
+justify-center gap-3">
+-            </button>
++<a (click)="setActiveTab('mission-cont
+rol', $event)" [ngClass]="activeTab 
+=== 'mission-control' ? 
+'bg-emerald-500/10 text-emerald-400 
+border-emerald-400' : 
+'text-[#e5e7f6]/50 
+hover:text-emerald-300 
+hover:bg-[#1a1f2d] 
+border-transparent'" class="rounded-lg 
+border-l-4 px-4 py-3 flex items-center 
+gap-3 font-label uppercase 
+tracking-widest text-xs transition-all 
+duration-300 hover:translate-x-1 
+cursor-pointer" href="#">
++<a (click)="setActiveTab('field-map', 
+$event)" [ngClass]="activeTab === 
+'field-map' ? 'bg-emerald-500/10 
+text-emerald-400 border-emerald-400' : 
+'text-[#e5e7f6]/50 
+hover:text-emerald-300 
+hover:bg-[#1a1f2d] 
+border-transparent'" class="rounded-lg 
+border-l-4 px-4 py-3 flex items-center 
+gap-3 font-label uppercase 
+tracking-widest text-xs transition-all 
+duration-300 hover:translate-x-1 
+cursor-pointer" href="#">
++<a (click)="setActiveTab('season-plann
+ing', $event)" [ngClass]="activeTab 
+=== 'season-planning' ? 
+'bg-emerald-500/10 text-emerald-400 
+border-emerald-400' : 
+'text-[#e5e7f6]/50 
+hover:text-emerald-300 
+hover:bg-[#1a1f2d] 
+border-transparent'" class="rounded-lg 
+border-l-4 px-4 py-3 flex items-center 
+gap-3 font-label uppercase 
+tracking-widest text-xs transition-all 
+duration-300 hover:translate-x-1 
+cursor-pointer" href="#">
++<a (click)="setActiveTab('scheduling-h
+ub', $event)" [ngClass]="activeTab === 
+'scheduling-hub' ? 'bg-emerald-500/10 
+text-emerald-400 border-emerald-400' : 
+'text-[#e5e7f6]/50 
+hover:text-emerald-300 
+hover:bg-[#1a1f2d] 
+border-transparent'" class="rounded-lg 
+border-l-4 px-4 py-3 flex items-center 
+gap-3 font-label uppercase 
+tracking-widest text-xs transition-all 
+duration-300 hover:translate-x-1 
+cursor-pointer" href="#">
++  <a (click)="isMonitoringExpanded = 
+!isMonitoringExpanded; 
+setActiveTab('monitoring', $event)" 
++    <a (click)="openGrowthModal(); 
+$event.stopPropagation()" class="ml-10 
+py-2 text-[10px] 
+text-on-surface-variant/70 
+hover:text-primary uppercase font-bold 
+tracking-widest transition-all 
+cursor-pointer">Growth Audit</a>
++    <a (click)="openPestModal(); 
+$event.stopPropagation()" class="ml-10 
+py-2 text-[10px] 
+text-on-surface-variant/70 
+hover:text-primary uppercase font-bold 
+tracking-widest transition-all 
+cursor-pointer">Pest Control</a>
++    <a (click)="openSoilModal(); 
+$event.stopPropagation()" class="ml-10 
+py-2 text-[10px] 
+text-on-surface-variant/70 
+hover:text-primary uppercase font-bold 
+tracking-widest transition-all 
+cursor-pointer">Soil Scan</a>
++<a (click)="setActiveTab('actions', 
+$event)" [ngClass]="activeTab === 
+'actions' ? 'bg-emerald-500/10 
+text-emerald-400 border-emerald-400' : 
+'text-[#e5e7f6]/50 
+hover:text-emerald-300 
+hover:bg-[#1a1f2d] 
+border-transparent'" class="rounded-lg 
+border-l-4 px-4 py-3 flex items-center 
+gap-3 font-label uppercase 
+tracking-widest text-xs transition-all 
+duration-300 hover:translate-x-1 
+cursor-pointer" href="#">
++<button class="w-full py-2 bg-primary 
+text-on-primary rounded-full text-xs 
+font-bold font-headline transition-all 
+hover:scale-105">Upgrade to 
+Gen3</button>
++    <button class="px-4 py-1.5 border 
+border-primary/30 text-primary 
+font-headline font-semibold text-xs 
+rounded-full hover:bg-primary/10 
+transition-all mr-1">Live Feed 
+Status</button>
++    <button class="px-4 py-1.5 
+bg-primary text-on-primary 
+font-headline font-semibold text-xs 
+rounded-full hover:shadow-[0_0_15px_rgb
+a(105,246,184,0.4)] transition-all 
+mr-1">Deploy Gen3</button>
++               
+(click)="selectField(field.id); 
+$event.stopPropagation()">
++          <button 
+(click)="prevMetricPage()" class="w-8 
+h-8 flex items-center justify-center 
+bg-white/5 hover:bg-primary/20 
+rounded-full transition-all 
+text-on-surface-variant 
+hover:text-primary 
+disabled:opacity-20" 
+[disabled]="currentMetricPage === 0">
++          </button>
++          <button 
+(click)="nextMetricPage()" class="w-8 
+h-8 flex items-center justify-center 
+bg-white/5 hover:bg-primary/20 
+rounded-full transition-all 
+text-on-surface-variant 
+hover:text-primary 
+disabled:opacity-20" 
+[disabled]="currentMetricPage === 3">
++          </button>
++           <button *ngFor="let field 
+of myFields"
++                   
+(click)="selectField(field.id)"
++           </button>
++           <button 
+(click)="addNewField()"
++           </button>
++                 
+(click)="toggleSeasonTask(task.id)"
++                     <div 
+(click)="toggleSeasonTask(task.id)" 
++                        <span 
+class="material-symbols-outlined 
+text-[14px]">touch_app</span> Click a 
+task to mark completed
++                  <button 
+(click)="newTodoLabel=taskInput.value; 
+addTodoTask(); taskInput.value=''" 
++                  </button>
++                                 {{ 
+task.completed ? 'check' : 
+'radio_button_unchecked' }}
++                     <button 
+(click)="deleteTodoTask(task.id); 
+$event.preventDefault(); 
+$event.stopPropagation()" 
++                     </button>
++                  <button 
+class="flex-1 py-3 border 
+border-outline-variant/40 
+text-on-surface-variant 
+hover:text-primary 
+hover:border-primary/60 
+hover:bg-primary/5 rounded-xl 
+font-headline font-bold text-[10px] 
+uppercase tracking-widest 
+transition-all flex justify-center 
+items-center gap-1.5 shadow-sm">
++                  </button>
++                  <button 
+class="flex-1 py-3 bg-primary 
+text-on-primary border border-primary 
+hover:scale-[1.02] rounded-xl 
+font-headline font-bold text-[10px] 
+uppercase tracking-widest 
+transition-all flex justify-center 
+items-center gap-1.5 shadow-[0_0_20px_r
+gba(105,246,184,0.3)]">
++                  </button>
++            <button *ngFor="let field 
+of myFields.slice(0,3)" 
++                    
+(click)="selectedFieldForScheduling = 
+field.name"
++            </button>
++                       
+(click)="schedulingStrategy = 
+strategy.id"
++                  <button 
+(click)="syncStrategy()" class="w-full 
+py-3 bg-primary text-on-primary 
+rounded-xl text-xs font-black 
+uppercase tracking-widest hover:shadow-
+[0_0_20px_rgba(105,246,184,0.4)] 
+transition-all 
+active:scale-95">Synchronize 
+Strategy</button>
++                     <button 
+class="p-2 
+hover:bg-surface-container-highest 
+rounded-lg transition-colors border 
+border-transparent 
+hover:border-outline-variant">
++                     </button>
++                     <button 
+class="p-2 
+hover:bg-surface-container-highest 
+rounded-lg transition-colors border 
+border-transparent 
+hover:border-outline-variant">
++                     </button>
++                       
+(click)="selectActivity(activity.id)"
++                           <button (cl
+ick)="incrementProgress(activity.id, 
+$event)" title="Increment Progress 
+(+5%)" 
+class="bg-surface-container-lowest p-2 
+rounded-lg border 
+border-outline-variant/30 
+hover:bg-primary/20 
+hover:border-primary/50 transition-all 
+group-hover:shadow-glow 
+active:scale-90">
++                           </button>
++                     <button 
+class="text-[10px] 
+text-on-surface-variant 
+hover:text-primary underline">Download 
+CSV Report</button>
++                     <button 
+(click)="openManualLog()" 
+class="border-2 border-dashed 
+border-outline-variant/30 rounded-xl 
+p-4 flex flex-col items-center 
+justify-center gap-2 
+text-on-surface-variant 
+hover:border-primary/50 
+hover:text-primary transition-all 
+group/new 
+bg-surface-container-highest/10">
++                     </button>
++  <!-- Floating Action Button for 
+Photo/Query Capture -->
++  <button (click)="openPhotoQuery()" 
+class="fixed bottom-10 right-10 
+z-[100] bg-gradient-to-br 
+from-emerald-500 to-teal-600 
+text-white rounded-full p-4 shadow-[0_1
+0px_25px_-5px_rgba(52,211,153,0.6)] 
+hover:scale-110 hover:shadow-[0_15px_35
+px_-5px_rgba(52,211,153,0.8)] 
+transition-all duration-300 group flex 
+items-center justify-center">
++  </button>
++        <button 
+(click)="closePhotoQuery()" 
+class="text-on-surface-variant 
+hover:text-on-surface 
+transition-colors">
++        </button>
++        <button type="submit" 
+class="w-full mt-2 bg-primary 
+text-on-primary font-headline 
+font-bold py-3 px-4 rounded-xl shadow-[
+0_0_15px_rgba(105,246,184,0.3)] 
+hover:scale-105 transition-all">Submit 
+Log</button>
++        <button 
+(click)="closeManualLog()" 
+class="text-on-surface-variant 
+hover:text-on-surface p-1.5 
+transition-colors">
++        </button>
++        <button 
+(click)="submitManualLog()" 
++        </button>
++           <!-- New Scan Button -->
++           <button 
+(click)="addNewChatSession()"
++           </button>
++                 <button *ngFor="let 
+session of chatSessions"
++                         
+(click)="selectChatSession(session.id)"
++                 </button>
++                       
+(click)="selectChatSession(session.id)"
++                       
+(click)="selectChatSession(session.id)"
++                 <button *ngFor="let 
+prompt of quickPrompts" 
++                         
+(click)="submitAiQuery(prompt.text)"
++                 </button>
++                 <button 
+(click)="openPhotoQuery()" 
++                 </button>
++                 <!-- Send Button -->
++                 <button 
+(click)="submitAiQuery()"
++                 </button>
++                  <button 
+(click)="openGrowthModal()" 
+class="w-full p-4 rounded-xl 
+bg-surface-container-highest border 
+border-outline-variant/10 
+hover:border-primary/40 
+hover:bg-primary/5 transition-all flex 
+items-center gap-4 group">
++                  </button>
++                  <button 
+(click)="openPestModal()" 
+class="w-full p-4 rounded-xl 
+bg-surface-container-highest border 
+border-outline-variant/10 
+hover:border-primary/40 
+hover:bg-primary/5 transition-all flex 
+items-center gap-4 group">
++                  </button>
++                  <button 
+(click)="openSoilModal()" 
+class="w-full p-4 rounded-xl 
+bg-surface-container-highest border 
+border-outline-variant/10 
+hover:border-primary/40 
+hover:bg-primary/5 transition-all flex 
+items-center gap-4 group">
++                  </button>
++            <button 
+(click)="toggleActionDropdown()" 
++            </button>
++            <!-- Transparent backdrop 
+to close dropdown when clicking 
+outside -->
++            <div 
+*ngIf="showActionDropdown" 
+(click)="showActionDropdown = false" 
+class="fixed inset-0 z-40 
+bg-transparent"></div>
++                  <button 
+(click)="openActionModal('Fertilizer 
+Application')" class="flex 
+items-center gap-3 p-4 rounded-xl 
+hover:bg-primary/10 text-on-surface 
+transition-colors text-left w-full">
++                  </button>
++                  <button (click)="ope
+nActionModal('Pesticide/Fungicide')" 
+class="flex items-center gap-3 p-4 
+rounded-xl hover:bg-primary/10 
+text-on-surface transition-colors 
+text-left w-full">
++                  </button>
++                  <button (click)="ope
+nActionModal('Irrigation')" 
+class="flex items-center gap-3 p-4 
+rounded-xl hover:bg-primary/10 
+text-on-surface transition-colors 
+text-left w-full">
++                  </button>
++                  <button (click)="ope
+nActionModal('Pruning/Thinning')" 
+class="flex items-center gap-3 p-4 
+rounded-xl hover:bg-primary/10 
+text-on-surface transition-colors 
+text-left w-full">
++                  </button>
++                  <button 
+class="text-[9px] font-black 
+text-primary/60 hover:text-primary 
+uppercase tracking-widest 
+transition-colors flex items-center 
+gap-1">
++                  </button>
++            <button 
+(click)="closeActionModal()" 
+class="text-on-surface-variant 
+hover:text-on-surface p-1.5 
+transition-colors">
++            </button>
++               <button 
+(click)="closeActionModal()" 
+[disabled]="isSyncing"
++               </button>
++               <button 
+(click)="submitAction()" 
+[disabled]="isSyncing"
++               </button>
++            <button 
+(click)="showGrowthModal = false" 
+class="text-on-surface-variant 
+hover:text-on-surface p-1.5 
+transition-colors">
++            </button>
++                  <button class="flex 
+flex-col items-center justify-center 
+p-4 border border-primary/20 
+bg-primary/5 rounded-2xl 
+hover:bg-primary/10 transition-all 
+gap-2 group">
++                  </button>
++                  <button class="flex 
+flex-col items-center justify-center 
+p-4 border border-outline-variant/20 
+bg-surface-container-low rounded-2xl 
+hover:bg-surface-container-highest 
+transition-all gap-2 group">
++                  </button>
++                  <button (click)="new
+GrowthData.issues.yellowing = 
+!newGrowthData.issues.yellowing" 
++                          class="px-4 
+py-2 rounded-full border text-[10px] 
+font-bold uppercase tracking-tight 
+transition-all">Yellowing</button>
++                  <button 
+(click)="newGrowthData.issues.necrosis 
+= !newGrowthData.issues.necrosis" 
++                          class="px-4 
+py-2 rounded-full border text-[10px] 
+font-bold uppercase tracking-tight 
+transition-all">Necrosis</button>
++                  <button 
+(click)="newGrowthData.issues.spotting 
+= !newGrowthData.issues.spotting" 
++                          class="px-4 
+py-2 rounded-full border text-[10px] 
+font-bold uppercase tracking-tight 
+transition-all">Spotting</button>
++            <button 
+(click)="saveGrowthReport()" 
+class="w-full py-4 bg-primary 
+text-on-primary font-headline 
+font-black text-xs uppercase 
+tracking-widest rounded-2xl shadow-lg 
+hover:scale-[1.02] active:scale-95 
+transition-all mt-2">
++            </button>
++            <button 
+(click)="showPestModal = false" 
+class="text-on-surface-variant 
+hover:text-on-surface p-1.5 
+transition-colors">
++            </button>
++               <button 
+(click)="showPestModal = false" 
+class="flex-1 py-4 border 
+border-outline-variant/30 
+text-on-surface-variant font-headline 
+font-black text-[10px] uppercase 
+tracking-widest rounded-2xl 
+hover:bg-surface-container-highest 
+transition-all">Cancel</button>
++               <button 
+(click)="savePestReport()" 
+class="flex-[2] py-4 bg-primary 
+text-on-primary font-headline 
+font-black text-xs uppercase 
+tracking-widest rounded-2xl shadow-lg 
+hover:scale-[1.02] active:scale-95 
+transition-all">Save Report</button>
++            <button 
+(click)="showSoilModal = false" 
+class="text-on-surface-variant 
+hover:text-primary p-2 transition-all 
+hover:rotate-90">
++            </button>
++            <button 
+(click)="saveSoilReport()" 
+class="w-full py-5 bg-primary 
+text-on-primary font-headline 
+font-black text-xs uppercase 
+tracking-[0.2em] rounded-3xl shadow-[0_
+15px_40px_rgba(105,246,184,0.3)] 
+hover:scale-[1.03] active:scale-95 
+transition-all mt-4 flex items-center 
+justify-center gap-3">
++            </button>
+
+

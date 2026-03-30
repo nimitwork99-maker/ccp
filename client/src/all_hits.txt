@@ -1,0 +1,429 @@
+﻿
+  -  </div>
+  -
+> -  <!-- Right Sidebar: Alerts & 
+Analytics (MISSION CONTROL RESTORED) 
+-->
+  -  <div class="absolute top-24 
+right-8 bottom-8 w-80 
+pointer-events-auto 
+animate-[fadeIn_0.5s_ease-out]">
+  -    <div class="h-full flex 
+flex-col gap-4">
+   
+  -
+> -      <!-- Critical Alerts Panel -->
+  -      <div class="p-6 
+bg-[#0f131e]/80 backdrop-blur-xl 
+rounded-[2.5rem] border border-white/5 
+shadow-2xl">
+> -        <h3 class="text-[9px] 
+font-black text-on-surface-variant 
+uppercase tracking-[0.3em] 
+mb-4">Tactical Alerts (3)</h3>
+  -        <div class="flex flex-col 
+gap-3">
+  -          <div class="flex 
+items-start gap-4 p-3 bg-red-500/10 
+border border-red-500/20 rounded-xl">
+  -
+  -
+> -<!-- Right Sidebar: Alerts & 
+Analytics -->
+  -
+  -<!-- SEASON PLANNING PORTAL -->
+  -                  </button>
+  -               </div>
+> +            <!-- Right Sidebar: 
+Alerts & Analytics (MISSION CONTROL 
+RESTORED) -->
+  +            <div class="absolute 
+top-24 right-8 bottom-8 w-80 
+pointer-events-auto 
+animate-[fadeIn_0.5s_ease-out]">
+  +               <div class="h-full 
+flex flex-col gap-4">
+  +
+  +
+> +                  <!-- Critical 
+Alerts Panel -->
+  +                  <div class="p-6 
+bg-[#0f131e]/80 backdrop-blur-xl 
+rounded-[2.5rem] border border-white/5 
+shadow-2xl">
+  +                     <h3 
+class="text-[9px] font-black 
+text-on-surface-variant uppercase 
+tracking-[0.3em] mb-4">Tactical
+> +                        Alerts 
+(3)</h3>
+  +                     <div 
+class="flex flex-col gap-3">
+  +                        <div 
+class="flex items-start gap-4 p-3 
+bg-red-500/10 border border-red-500/20 
+rounded-xl">
+  +
+  +
+> +      <!-- Right Sidebar: Alerts & 
+Analytics -->
+  +
+  +      <!-- SEASON PLANNING PORTAL 
+-->
+  -<div class="mt-16">
+  -<div class="flex justify-between 
+items-end mb-4">
+> -<h3 class="font-headline font-bold 
+text-on-surface text-lg">Critical 
+Level Alerts</h3>
+  -<span class="font-label text-[10px] 
+text-tertiary-container 
+animate-pulse">LIVE POLLING</span>
+  -</div>
+  -<div class="flex flex-col gap-3">
+> -<!-- Toxic Lime Alert -->
+  -<div class="p-4 
+bg-tertiary-container/5 rounded-xl 
+border-l-4 border-tertiary-container 
+flex gap-4 items-start">
+  -<span 
+class="material-symbols-outlined 
+text-tertiary-container" 
+style="font-variation-settings: 'FILL' 
+1;">warning</span>
+  -                       <div 
+*ngIf="msg.tag" class="flex 
+items-center gap-2">
+  -                          <span 
+class="text-[9px] font-black uppercase 
+px-2 py-0.5 rounded border 
+tracking-widest"
+> -                                
+[ngClass]="msg.tag === 'CRITICAL' ? 
+'text-red-400 border-red-500/30 
+bg-red-500/10' : msg.tag === 'ALERT' ? 
+'text-amber-400 border-amber-500/30 
+bg-amber-500/10' : msg.tag === 
+'ACTION' ? 'text-blue-400 
+border-blue-500/30 bg-blue-500/10' : 
+'text-emerald-400 
+border-emerald-500/30 
+bg-emerald-500/10'">
+  -                             {{ 
+msg.tag }}
+  -                          </span>
+  +         <div class="mt-16">
+  +            <div class="flex 
+justify-between items-end mb-4">
+> +               <h3 
+class="font-headline font-bold 
+text-on-surface text-lg">Critical 
+Level Alerts</h3>
+  +               <span 
+class="font-label text-[10px] 
+text-tertiary-container 
+animate-pulse">LIVE POLLING</span>
+               </div>
+  -                     <span 
+class="material-symbols-outlined 
+text-emerald-400">psychology</span>
+  +            <div class="flex 
+flex-col gap-3">
+> +               <!-- Toxic Lime 
+Alert -->
+  +               <div
+  +                  class="p-4 
+bg-tertiary-container/5 rounded-xl 
+border-l-4 border-tertiary-container 
+flex gap-4 items-start">
+  +                           <div 
+*ngIf="msg.tag" class="flex 
+items-center gap-2">
+  +                              <span 
+class="text-[9px] font-black uppercase 
+px-2 py-0.5 rounded border 
+tracking-widest"
+> +                                 
+[ngClass]="msg.tag === 'CRITICAL' ? 
+'text-red-400 border-red-500/30 
+bg-red-500/10' : msg.tag === 'ALERT' ? 
+'text-amber-400 border-amber-500/30 
+bg-amber-500/10' : msg.tag === 
+'ACTION' ? 'text-blue-400 
+border-blue-500/30 bg-blue-500/10' : 
+'text-emerald-400 
+border-emerald-500/30 
+bg-emerald-500/10'">
+  +                                 {{ 
+msg.tag }}
+  +                              
+</span>
+  +### Feedback
+  +- toast notification, snackbar
+> +- alert banner, warning message
+  +- loading spinner, skeleton loader
+  +- progress bar, step indicator
+  +A seamless, no-reload toggling 
+mechanism between distinct portals:
+  +1. **High-Fidelity Landing Page:** 
+Scroll-triggered animations, 
+professional SaaS entry point.
+> +2. **Mission Control Dashboard:** 
+Real-time IoT interface, active sensor 
+data, heatmaps, Critical Control Point 
+(CCP) alerts.
+  +3. **Manual Entry & Photo Portal:** 
+Streamlined forms for soil/water data, 
+camera-integrated evidence locker with 
+GPS metadata.
+  +4. **Scheduling & Planning Hub:** 
+Central engine for managing seasonal 
+workflows, inspired by Agworld 
+planning and scheduling capabilities.
+  +  </div>
+  +
+> +  <!-- Right Sidebar: Alerts & 
+Analytics (MISSION CONTROL RESTORED) 
+-->
+  +  <div class="absolute top-24 
+right-8 bottom-8 w-80 
+pointer-events-auto 
+animate-[fadeIn_0.5s_ease-out]">
+  +    <div class="h-full flex 
+flex-col gap-4">
+  +
+  +
+> +      <!-- Critical Alerts Panel -->
+  +      <div class="p-6 
+bg-[#0f131e]/80 backdrop-blur-xl 
+rounded-[2.5rem] border border-white/5 
+shadow-2xl">
+> +        <h3 class="text-[9px] 
+font-black text-on-surface-variant 
+uppercase tracking-[0.3em] 
+mb-4">Tactical Alerts (3)</h3>
+  +        <div class="flex flex-col 
+gap-3">
+  +          <div class="flex 
+items-start gap-4 p-3 bg-red-500/10 
+border border-red-500/20 rounded-xl">
+  +
+  +
+> +<!-- Right Sidebar: Alerts & 
+Analytics -->
+  +
+  +<!-- SEASON PLANNING PORTAL -->
+  +<div class="mt-16">
+  +<div class="flex justify-between 
+items-end mb-4">
+> +<h3 class="font-headline font-bold 
+text-on-surface text-lg">Critical 
+Level Alerts</h3>
+  +<span class="font-label text-[10px] 
+text-tertiary-container 
+animate-pulse">LIVE POLLING</span>
+  +</div>
+  +<div class="flex flex-col gap-3">
+> +<!-- Toxic Lime Alert -->
+  +<div class="p-4 
+bg-tertiary-container/5 rounded-xl 
+border-l-4 border-tertiary-container 
+flex gap-4 items-start">
+  +<span 
+class="material-symbols-outlined 
+text-tertiary-container" 
+style="font-variation-settings: 'FILL' 
+1;">warning</span>
+  +                       <div 
+*ngIf="msg.tag" class="flex 
+items-center gap-2">
+  +                          <span 
+class="text-[9px] font-black uppercase 
+px-2 py-0.5 rounded border 
+tracking-widest"
+> +                                
+[ngClass]="msg.tag === 'CRITICAL' ? 
+'text-red-400 border-red-500/30 
+bg-red-500/10' : msg.tag === 'ALERT' ? 
+'text-amber-400 border-amber-500/30 
+bg-amber-500/10' : msg.tag === 
+'ACTION' ? 'text-blue-400 
+border-blue-500/30 bg-blue-500/10' : 
+'text-emerald-400 
+border-emerald-500/30 
+bg-emerald-500/10'">
+  +                             {{ 
+msg.tag }}
+  +                          </span>
+  +  iotDevices = [
+  +    { id: 'NODE_042', status: 
+'Active', x: 25, y: 30, type: 'Soil 
+Moisture', value: 42.1, unit: '%', 
+icon: 'water_drop', color: 'primary' },
+> +    { id: 'NODE_089', status: 
+'Alert', x: 45, y: 55, type: 'pH 
+Level', value: 4.2, unit: 'pH', icon: 
+'science', color: 'tertiary' },
+  +    { id: 'NODE_112', status: 
+'Stable', x: 60, y: 42, type: 
+'Nitrogen', value: 88, unit: 'mg/kg', 
+icon: 'eco', color: 'primary' }
+  +  ];
+  +    { 
+  +      id: 3, name: 'Sector 3 - 
+Alfalfa', gps: '41.31┬░ N, -92.4┬░ W', 
+crop: 'Alfalfa', area: '67 ha',
+> +      ndvi: 0.43, ndviColor: 
+'#ef4444', status: 'ALERT',  
+statusColor: 'red',
+  +      mapPosition: 'translate(-15%, 
+35%) scale(1.8)',
+  +      svgPolygon: '520,220 680,200 
+750,280 720,380 640,390 560,370', 
+svgX: 630, svgY: 300,
+  +
+  +    const crops = ['Barley', 
+'Soybean', 'Corn', 'Sunflower'];
+> +    const statuses = ['OPTIMAL', 
+'MONITOR', 'ALERT'];
+  +    const ndviColors = ['#69f6b8', 
+'#f59e0b', '#ef4444'];
+  +    const ndviVals = [0.78, 0.58, 
+0.41];
+  +  seasonPlans = [
+  +    { field: 'Field 1 - Canola', 
+status: 'On Track', margin: 'High', 
+color: 'text-emerald-400', progress: 
+85 },
+> +    { field: 'Field 2 - Wheat', 
+status: 'Risk Alert', margin: 
+'Medium', color: 'text-amber-400', 
+progress: 40 },
+  +    { field: 'Field 3 - Barley', 
+status: 'Planned', margin: 'TBD', 
+color: 'text-blue-400', progress: 10 }
+  +  ];
+  +  syncStrategy() {
+  +    const strategy = 
+this.strategies.find(s => s.id === 
+this.schedulingStrategy);
+> +    alert(`System synchronized to 
+${strategy?.label} protocol. Master 
+plan benchmarks updated.`);
+  +  }
+  +
+  +      this.newLog = { title: '', 
+date: '', rate: '', status: 'Pending' 
+};
+  +    } else {
+> +      alert('Please fill in both 
+the activity title and the application 
+rate.');
+  +    }
+  +  }
+  +  private aiResponsePool = [
+  +    { text: 'CNN spectral scan 
+complete. Confidence: 97.3%. No active 
+pathogen signatures detected. Field 
+health index: OPTIMAL. Recommend 
+maintaining current spray intervals.', 
+tag: 'CLEAN', confidence: '97.3%' },
+> +    { text: 'NDVI deviation of 
+ΓêÆ0.18 flagged in north-west grid 
+cluster. This is significantly outside 
+the seasonal baseline of ┬▒0.08. Root 
+cause: possible waterlogging or 
+compaction. Immediate agronomist 
+review advised.', tag: 'ALERT', 
+confidence: '91.5%' },
+  +    { text: 'Early-stage nitrogen 
+deficiency identified in 18% of grid 
+nodes (Grid ref: C4ΓÇôC7). Spectral 
+signature matches textbook N-stress 
+yellowing. Recommend: foliar 
+application of 32-0-0 at 120 L/ha 
+within 72h.', tag: 'ACTION', 
+confidence: '88.9%' },
+  +    { text: 'Soil moisture 
+histogram analysis: sub-optimal levels 
+detected at depth >30cm across 34 ha. 
+Current VPD conditions will accelerate 
+stress onset. Activating deep 
+irrigation protocol G-3 is 
+recommended.', tag: 'WARNING', 
+confidence: '94.1%' },
+  +  submitPhotoQuery(event: Event) {
+  +    event.preventDefault();
+> +    alert('Evidence log 
+successfully captured and synced with 
+GPS metadata.');
+  +    this.closePhotoQuery();
+  +  }
+  +          device.color = 
+device.value < 35 ? 'tertiary' : 
+'primary';
+  +        } else if (device.type === 
+'pH Level') {
+> +          device.status = 
+device.value < 4.5 ? 'Alert' : 
+'Stable';
+  +          device.color = 
+device.value < 4.5 ? 'tertiary' : 
+'primary';
+  +        }
+  +        public string ReadingUnit { 
+get; set; } = string.Empty;
+  +        public DateTime 
+LastReadingTime { get; set; }
+> +        public string Status { get; 
+set; } = "Active"; // Active, Offline, 
+Alert
+  +    }
+  +}
+  +<div class="w-4 h-4 
+bg-tertiary-container rounded-full 
+relative border-2 
+border-on-surface"></div>
+  +<div class="absolute left-6 top-0 
+bg-surface-container-high/90 
+backdrop-blur p-2 rounded-lg border 
+border-tertiary/20 opacity-0 
+group-hover:opacity-100 
+transition-opacity whitespace-nowrap">
+> +<p class="font-label text-[10px] 
+text-tertiary">NODE_089 (Alert)</p>
+  +<p class="font-headline font-bold 
+text-xs text-on-surface">PH Level: 4.2 
+Critical</p>
+  +</div>
+  +</div>
+  +</main>
+> +<!-- Right Sidebar: Alerts & 
+Analytics -->
+  +<aside class="w-80 h-screen 
+bg-surface-container-low border-l 
+border-outline-variant/15 p-6 flex 
+flex-col gap-8 z-30">
+  +<div class="mt-16">
+  +<div class="flex justify-between 
+items-end mb-4">
+> +<h3 class="font-headline font-bold 
+text-on-surface text-lg">Critical 
+Level Alerts</h3>
+  +<span class="font-label text-[10px] 
+text-tertiary-container 
+animate-pulse">LIVE POLLING</span>
+  +</div>
+  +<div class="flex flex-col gap-3">
+> +<!-- Toxic Lime Alert -->
+  +<div class="p-4 
+bg-tertiary-container/5 rounded-xl 
+border-l-4 border-tertiary-container 
+flex gap-4 items-start">
+  +<span 
+class="material-symbols-outlined 
+text-tertiary-container" 
+style="font-variation-settings: 'FILL' 
+1;">warning</span>
+
+

@@ -1,0 +1,6 @@
+﻿
+> client@0.0.0 build
+> ng build
+
+Application bundle generation failed. [24.317 seconds]
+

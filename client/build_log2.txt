@@ -1,0 +1,96 @@
+﻿
+> client@0.0.0 build
+> ng build
+
+node.exe : - Building...
+At line:1 char:1
++ & "C:\nvm4w\nodejs/node.exe" "C:\nvm4
+w\nodejs/node_modules/npm/bin/np ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpeci 
+   fied: (- Building...:String) [], R  
+  emoteException
+    + FullyQualifiedErrorId : NativeCo 
+   mmandError
+ 
+
+Application bundle generation failed. [22.290 seconds]
+
+Γû▓ [WARNING] NG8107: The left side of 
+this optional chain operation does not 
+include 'null' or 'undefined' in its 
+type, therefore the '?.' operator can 
+be replaced with the '.' operator. 
+[plugin angular-compiler]
+
+    src/app/features/dashboard/dashboar
+d.component.html:1275:46:
+      1275 Γöé ...          
+activeChatSession?.name ?? 'Agronomy 
+AI Analyst' }}...
+           Γò╡                         
+        ~~~~
+
+  Error occurs in the template of 
+component DashboardComponent.
+
+    src/app/features/dashboard/dashboar
+d.component.ts:9:15:
+      9 Γöé   templateUrl: 
+'./dashboard.component.html',
+        Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+Γû▓ [WARNING] NG8107: The left side of 
+this optional chain operation does not 
+include 'null' or 'undefined' in its 
+type, therefore the '?.' operator can 
+be replaced with the '.' operator. 
+[plugin angular-compiler]
+
+    src/app/features/dashboard/dashboar
+d.component.html:1277:46:
+      1277 Γöé ...         
+activeChatSession?.sector ?? 
+'LEXICON-G3 COGNITIVE E...
+           Γò╡                         
+       ~~~~~~
+
+  Error occurs in the template of 
+component DashboardComponent.
+
+    src/app/features/dashboard/dashboar
+d.component.ts:9:15:
+      9 Γöé   templateUrl: 
+'./dashboard.component.html',
+        Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG7: This comparison appears 
+to be unintentional because the types 
+'"mission-control"' and '"field-map"' 
+have no overlap. [plugin 
+angular-compiler]
+
+    src/app/features/dashboard/dashboar
+d.component.html:306:24:
+      306 Γöé ...       <div 
+*ngIf="activeTab === 'field-map'" 
+class="absolute ...
+          Γò╡                       
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  Error occurs in the template of 
+component DashboardComponent.
+
+    src/app/features/dashboard/dashboar
+d.component.ts:9:15:
+      9 Γöé   templateUrl: 
+'./dashboard.component.html',
+        Γò╡                
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
